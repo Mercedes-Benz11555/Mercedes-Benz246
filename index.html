@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercedes-Benz | Online Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #0f7a44;
+      --primary-dark: #09522d;
+      --primary-light: #e6f5ed;
+      --accent: #16a34a;
+      --white: #ffffff;
+      --dark: #0f172a;
+      --muted: #64748b;
+      --danger: #dc2626;
+      --bg-image: url('bg-car.jpg'); /* আপনার গাড়ির ছবিটি একই ফোল্ডারে bg-car.jpg নামে রাখুন */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background-color: #f0fdf4;
+      background-image: linear-gradient(rgba(255,255,255,0.45), rgba(255,255,255,0.65)), var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--dark);
+      padding-bottom: 78px;
+    }
+
+    /* ডিপোজিট, উত্তোলন ও অথ পেজে ব্যাকগ্রাউন্ড ছবি থাকবে না */
+    body.no-bg {
+      background-image: none !important;
+      background-color: #f0fdf4 !important;
+      padding-bottom: 0;
+    }
+
+    /* AUTH PAGE (SIGN UP & LOGIN) */
+    #authScreen {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #09522d 0%, #0f7a44 45%, #ecfdf5 100%);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px 14px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.18);
+    }
+    .auth-top {
+      background: #09522d;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .auth-brand { font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+    .lang-pill { background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; }
+    .auth-hero {
+      margin: 14px;
+      border-radius: 16px;
+      background: linear-gradient(rgba(9,82,45,0.68), rgba(9,82,45,0.5)), var(--bg-image) center/cover;
+      color: #fff;
+      padding: 20px 16px;
+    }
+    .auth-hero h2 { font-size: 1.35rem; margin-bottom: 4px; }
+    .auth-hero p { font-size: 0.8rem; opacity: 0.92; }
+    .bonus-banner {
+      margin: 0 14px 14px;
+      background: linear-gradient(135deg, #e6f5ed, #dcfce7);
+      border: 1px solid #86efac;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bonus-banner span { font-size: 0.82rem; color: #166534; font-weight: 700; display: block; }
+    .bonus-banner strong { font-size: 1.6rem; color: #09522d; }
+    .bonus-banner i { font-size: 2.2rem; color: #16a34a; }
+    .auth-form { padding: 0 16px 20px; }
+    .auth-label { font-size: 0.8rem; font-weight: 700; color: #1e293b; margin-bottom: 4px; display: block; }
+    .auth-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .auth-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #1e3a34;
+      color: #ffffff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .auth-input::placeholder { color: #cbd5e1; }
+    .eye-btn {
+      position: absolute;
+      right: 12px;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .ref-badge {
+      position: absolute;
+      right: 8px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+    .auth-switch {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+    .auth-switch a { color: var(--primary); font-weight: 800; cursor: pointer; text-decoration: none; }
+
+    /* MAIN APP */
+    #mainApp { display: none; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 122, 68, 0.95);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.05rem; }
+    .logout-btn {
+      background: #fff; color: var(--primary-dark); border: none;
+      padding: 6px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+
+    .container { max-width: 480px; margin: 0 auto; padding: 12px; }
+    .glass-card {
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+      border: 1px solid rgba(15,122,68,0.18); border-radius: 16px;
+      padding: 14px; margin-bottom: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #09522d, #16a34a); color: #fff;
+      border-radius: 16px; padding: 18px 16px; margin-bottom: 12px; text-align: center;
+    }
+    .quick-bar {
+      background: #0f172a; color: #fff; border-radius: 14px; padding: 12px 8px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; text-align: center;
+    }
+    .quick-item { cursor: pointer; font-size: 0.72rem; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .quick-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+
+    .salary-card { background: linear-gradient(180deg, #0f7a44, #09522d); color: #fff; border-radius: 16px; overflow: hidden; margin-bottom: 12px; }
+    .salary-tabs { display: grid; grid-template-columns: 1fr 1fr; background: rgba(0,0,0,0.35); }
+    .salary-tab { padding: 10px; text-align: center; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+    .salary-tab.active { background: var(--primary); text-decoration: underline; }
+    .salary-body { padding: 14px; }
+    .invite-pill { background: #0f172a; border-radius: 20px; padding: 6px 14px; font-size: 0.82rem; width: fit-content; margin: 0 auto 12px; }
+    .milestone-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; text-align: center; font-size: 0.68rem; }
+    .ms-box { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; padding: 6px 2px; }
+    .ms-box strong { display: block; color: #fde047; margin: 3px 0; font-size: 0.78rem; }
+    .ms-btn { background: #fff; color: var(--primary-dark); border: none; border-radius: 6px; padding: 3px 5px; font-size: 0.65rem; font-weight: 700; cursor: pointer; width: 100%; }
+
+    .cat-tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; }
+    .cat-tab { white-space: nowrap; padding: 8px 14px; border-radius: 20px; background: #fff; font-size: 0.82rem; font-weight: 700; cursor: pointer; border: 1px solid #cbd5e1; }
+    .cat-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .prod-card { background: rgba(255,255,255,0.95); border-radius: 14px; padding: 12px; margin-bottom: 12px; border: 1px solid rgba(15,122,68,0.2); }
+    .prod-top { display: flex; gap: 12px; margin-bottom: 10px; }
+    .prod-img { width: 82px; height: 82px; border-radius: 10px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.8rem; flex-shrink: 0; }
+    .prod-info { flex: 1; font-size: 0.8rem; }
+    .prod-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .price-badge { background: var(--primary); color: #fff; padding: 3px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; }
+    .prod-row { display: flex; justify-content: space-between; color: #334155; margin-bottom: 2px; }
+
+    .btn { width: 100%; padding: 11px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-danger { background: var(--danger); }
+    .btn-dark { background: #0f172a; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; width: auto; }
+
+    .ticker { background: #0f172a; color: #fff; border-radius: 20px; padding: 6px 12px; font-size: 0.75rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; overflow: hidden; }
+    .ticker-badge { background: var(--primary); padding: 2px 8px; border-radius: 10px; font-weight: 700; white-space: nowrap; font-size: 0.68rem; }
+    .profile-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .avatar { width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--primary); background: #fff; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; }
+    .me-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; margin-bottom: 12px; }
+    .me-action-btn { cursor: pointer; font-size: 0.78rem; font-weight: 700; }
+    .me-circle { width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px; font-size: 1.15rem; }
+    .wallet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .wallet-box { background: linear-gradient(135deg, #0f7a44, #16a34a); color: #fff; border-radius: 12px; padding: 12px; text-align: center; }
+    .wallet-box span { font-size: 0.75rem; opacity: 0.9; display: block; margin-bottom: 4px; }
+    .wallet-box strong { font-size: 1.15rem; }
+    .menu-list { background: var(--primary); border-radius: 14px; overflow: hidden; }
+    .menu-item { padding: 13px 14px; color: #fff; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.18); cursor: pointer; font-weight: 600; font-size: 0.88rem; }
+    .menu-item:last-child { border-bottom: none; }
+
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; font-size: 0.9rem; }
+    label { font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 4px; color: #334155; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px; z-index: 60; box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-btn { text-align: center; font-size: 0.7rem; color: var(--muted); cursor: pointer; font-weight: 600; }
+    .nav-btn i { display: block; font-size: 1.15rem; margin-bottom: 3px; }
+    .nav-btn.active { color: var(--primary); }
+
+    /* ADMIN PANEL */
+    #adminPanel { display: none; position: fixed; inset: 0; z-index: 100; background: #f1f5f9; overflow-y: auto; }
+    .admin-layout { display: flex; min-height: 100vh; }
+    .admin-sidebar { width: 68px; background: #0f172a; color: #fff; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 14px; flex-shrink: 0; }
+    .admin-side-btn { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #94a3b8; font-size: 1.1rem; }
+    .admin-side-btn.active { background: #2563eb; color: #fff; }
+    .admin-main { flex: 1; padding: 14px; overflow-x: hidden; }
+    .admin-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .stat-card { padding: 14px; border-radius: 14px; color: #fff; }
+    .stat-blue { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+    .stat-green { background: linear-gradient(135deg, #059669, #10b981); }
+    .stat-purple { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+    .stat-orange { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .stat-card h3 { font-size: 1.5rem; margin-top: 4px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: #fff; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f8fafc; font-weight: 700; }
+    .badge { padding: 2px 7px; border-radius: 10px; font-size: 0.68rem; font-weight: 700; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-no { background: #fee2e2; color: #991b1b; }
+
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 20px;
+      font-size: 0.82rem; z-index: 300; display: none;
+    }
+  </style>
+</head>
+<body class="no-bg">
+
+  <div class="toast" id="toast"></div>
+
+  <!-- AUTH SCREEN (SIGN UP / LOGIN) -->
+  <div id="authScreen">
+    <div class="auth-card">
+      <div class="auth-top">
+        <div class="auth-brand"><i class="fa-solid fa-car-side"></i> MERCEDES-BENZ</div>
+        <div class="lang-pill"><i class="fa-solid fa-globe"></i> বাংলা</div>
+      </div>
+
+      <div class="auth-hero">
+        <h2>মার্সিডিজ-বেঞ্জ<br>মেম্বার হোন</h2>
+        <p>বিশ্বস্ত অটোমোবাইল ইনভেস্টমেন্ট ও উপার্জন প্ল্যাটফর্ম</p>
+      </div>
+
+      <!-- SIGN UP VIEW -->
+      <div id="signupBox">
+        <div class="bonus-banner">
+          <div>
+            <span>নিবন্ধন বোনাস</span>
+            <strong>৳ 100</strong>
+          </div>
+          <i class="fa-solid fa-gift"></i>
+        </div>
+
+        <div class="auth-form">
+          <label class="auth-label">আপনার নাম</label>
+          <div class="auth-input-wrap">
+            <input class="auth-input" type="text" id="suName" placeholder="যেমন: রাফি আহমেদ" style="margin:0;" />
+          </div>
+
+          <label class="auth-label">ফোন নম্বর (বাংলাদেশ)</label>
+          <div class="auth-input-wrap">
+            <input class="auth-input" type="text" id="suPhone" placeholder="+880 17XXXXXXXX" style="margin:0;" />
+          </div>
+
+          <label class="auth-label">পাসওয়ার্ড</label>
+          <div class="auth-input-wrap">
+            <input class="auth-input" type="password" id="suPass" placeholder="আপনার পাসওয়ার্ড" style="margin:0;" />
+            <i class="fa-solid fa-eye eye-btn" onclick="togglePass('suPass')"></i>
+          </div>
+
+          <label class="auth-label">পাসওয়ার্ড নিশ্চিত করুন</label>
+          <div class="auth-input-wrap">
+            <input class="auth-input" type="password" id="suPass2" placeholder="পাসওয়ার্ড পুনরায় লিখুন" style="margin:0;" />
+          </div>
+
+          <label class="auth-label">আমন্ত্রণ কোড</label>
+          <div class="auth-input-wrap">
+            <input class="auth-input" type="text" id="suRef" placeholder="রেফারেল কোড (ঐচ্ছিক)" style="margin:0; padding-right:86px;" />
+            <span class="ref-badge">যুক্ত হয়েছে</span>
+          </div>
+
+          <button class="btn" onclick="handleSignup()">নিবন্ধন করুন (Sign Up)</button>
+          <div class="auth-switch">ইতিমধ্যে একাউন্ট আছে? <a onclick="switchAuth('login')">লগইন করুন</a></div>
+        </div>
+      </div>
+
+      <!-- LOGIN VIEW -->
+      <div id="loginBox" style="display:none;">
+        <div class="auth-form" style="padding-top:6px;">
+          <h3 style="color:var(--primary-dark); margin-bottom:12px; text-align:center;">লগইন করুন</h3>
+          <label class="auth-label">ফোন নম্বর অথবা অ্যাডমিন জিমেইল</label>
+          <div class="auth-input-wrap">
+            <input class="auth-input" type="text" id="liUser" placeholder="017XXXXXXXX বা admin@gmail.com" style="margin:0;" />
+          </div>
+
+          <label class="auth-label">পাসওয়ার্ড</label>
+          <div class="auth-input-wrap">
+            <input class="auth-input" type="password" id="liPass" placeholder="আপনার পাসওয়ার্ড" style="margin:0;" />
+            <i class="fa-solid fa-eye eye-btn" onclick="togglePass('liPass')"></i>
+          </div>
+
+          <button class="btn" onclick="handleLogin()">লগইন করুন (Login)</button>
+          <div class="auth-switch">নতুন একাউন্ট খুলতে চান? <a onclick="switchAuth('signup')">নিবন্ধন করুন</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN USER APP -->
+  <div id="mainApp">
+    <header class="topbar">
+      <div class="brand"><i class="fa-solid fa-car-side"></i> Mercedes-Benz</div>
+      <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> লগআউট</button>
+    </header>
+
+    <main class="container">
+      <!-- HOME -->
+      <section id="page-home" class="page active">
+        <div class="hero-banner">
+          <h2>Mercedes-Benz Collection</h2>
+          <p>প্রিমিয়াম প্ল্যান, টিম কমিশন (১২%) এবং সাপ্তাহিক বোনাস</p>
+        </div>
+
+        <div class="quick-bar">
+          <div class="quick-item" onclick="showToast('Telegram গ্রুপ লিংক যুক্ত করুন')">
+            <div class="quick-icon"><i class="fa-brands fa-telegram"></i></div><span>Telegram</span>
+          </div>
+          <div class="quick-item" onclick="switchPage('teams')">
+            <div class="quick-icon"><i class="fa-solid fa-envelope-open-text"></i></div><span>Invitation</span>
+          </div>
+          <div class="quick-item" onclick="showToast('অ্যাপ ডাউনলোড লিংক যুক্ত করুন')">
+            <div class="quick-icon"><i class="fa-solid fa-download"></i></div><span>Download</span>
+          </div>
+          <div class="quick-item" onclick="showToast('অনলাইন সাপোর্ট চালু হচ্ছে...')">
+            <div class="quick-icon"><i class="fa-solid fa-headset"></i></div><span>Online</span>
+          </div>
+        </div>
+
+        <div class="salary-card">
+          <div class="salary-tabs">
+            <div class="salary-tab active" onclick="toggleSalaryTab('salary', this)">Weekly Salary</div>
+            <div class="salary-tab" onclick="toggleSalaryTab('rule', this)">Rule</div>
+          </div>
+          <div class="salary-body" id="salaryContent">
+            <div class="invite-pill">Week Invitation <strong id="weekInvCount">0</strong> people</div>
+            <div class="milestone-row">
+              <div class="ms-box">3 জন<strong>৳280</strong><button class="ms-btn" onclick="showToast('৩ জন বৈধ রেফার লাগবে')">Receive</button></div>
+              <div class="ms-box">5 জন<strong>৳500</strong><button class="ms-btn" onclick="showToast('৫ জন বৈধ রেফার লাগবে')">Receive</button></div>
+              <div class="ms-box">10 জন<strong>৳1000</strong><button class="ms-btn" onclick="showToast('১০ জন বৈধ রেফার লাগবে')">Receive</button></div>
+              <div class="ms-box">16 জন<strong>৳1500</strong><button class="ms-btn" onclick="showToast('১৬ জন বৈধ রেফার লাগবে')">Receive</button></div>
+              <div class="ms-box">25 জন<strong>৳2500</strong><button class="ms-btn" onclick="showToast('২৫ জন বৈধ রেফার লাগবে')">Receive</button></div>
+            </div>
+          </div>
+          <div class="salary-body" id="ruleContent" style="display:none; font-size:0.82rem; line-height:1.5;">
+            • প্রতি সপ্তাহে আপনার রেফার লিংক থেকে নতুন বৈধ মেম্বার (যারা ডিপোজিট করবে) যুক্ত হলে Weekly Salary পাবেন।<br>
+            • প্রতিটি সফল ডিপোজিটের ওপর সরাসরি <strong>12% রেফারেল কমিশন</strong> পাবেন।
+          </div>
+        </div>
+
+        <div class="glass-card" style="text-align:center;">
+          <div style="background:#0f172a; color:#fff; border-radius:12px; padding:34px 16px;">
+            <i class="fa-solid fa-circle-play" style="font-size:2.4rem; color:#16a34a; margin-bottom:8px;"></i>
+            <div style="font-size:0.9rem; font-weight:700;">Mercedes-Benz Promo Video</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT -->
+      <section id="page-product" class="page">
+        <div class="cat-tabs">
+          <div class="cat-tab active" onclick="filterProd(this)">Bestselling Series</div>
+          <div class="cat-tab" onclick="filterProd(this)">Special Collection</div>
+          <div class="cat-tab" onclick="filterProd(this)">Classic</div>
+        </div>
+        <div id="productList"></div>
+      </section>
+
+      <!-- MY TEAMS -->
+      <section id="page-teams" class="page">
+        <div class="glass-card">
+          <h3 style="margin-bottom:8px; color:var(--primary-dark);">আমার রেফারেল লিংক</h3>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">আপনার লিংক দিয়ে কেউ ডিপোজিট করলে আপনি <strong>12% কমিশন</strong> পাবেন।</p>
+          <input type="text" id="myRefLink" readonly />
+          <button class="btn" onclick="copyRef()"><i class="fa-solid fa-copy"></i> রেফার লিংক কপি করুন</button>
+        </div>
+
+        <div class="wallet-grid">
+          <div class="wallet-box"><span>মোট রেফারেল</span><strong id="teamTotalCount">0</strong></div>
+          <div class="wallet-box"><span>টিম কমিশন (12%)</span><strong id="teamCommText">৳0</strong></div>
+          <div class="wallet-box" style="background:#15803d;"><span>বৈধ মেম্বার</span><strong id="validCount">0</strong></div>
+          <div class="wallet-box" style="background:#475569;"><span>অবৈধ মেম্বার</span><strong id="invalidCount">0</strong></div>
+        </div>
+
+        <div class="glass-card"><h4 style="margin-bottom:8px;">বৈধ মেম্বার তালিকা</h4><div id="validList" style="font-size:0.82rem;"></div></div>
+        <div class="glass-card"><h4 style="margin-bottom:8px;">অবৈধ মেম্বার তালিকা</h4><div id="invalidList" style="font-size:0.82rem;"></div></div>
+      </section>
+
+      <!-- NEWS -->
+      <section id="page-news" class="page">
+        <h3 style="margin-bottom:10px; background:rgba(255,255,255,0.9); padding:8px 12px; border-radius:10px; color:var(--primary-dark);">
+          <i class="fa-solid fa-bullhorn"></i> অফিসিয়াল ঘোষণা (News)
+        </h3>
+        <div id="newsList"></div>
+      </section>
+
+      <!-- ME -->
+      <section id="page-me" class="page">
+        <div class="ticker"><span class="ticker-badge">● LIVE WITHDRAW</span><span>017****800 উত্তোলন করেছেন ৳1200</span></div>
+        <div class="glass-card">
+          <div class="profile-head">
+            <div class="avatar">MB</div>
+            <div>
+              <div style="font-weight:800; font-size:1.05rem;" id="mePhone"></div>
+              <div style="font-size:0.8rem; color:var(--muted);">ID: <span id="meUid"></span> • Code: <span id="meCode"></span></div>
+            </div>
+          </div>
+          <div class="me-actions">
+            <div class="me-action-btn" onclick="switchPage('deposit')"><div class="me-circle"><i class="fa-solid fa-arrow-up"></i></div>Recharge</div>
+            <div class="me-action-btn" onclick="switchPage('withdraw')"><div class="me-circle"><i class="fa-solid fa-arrow-down"></i></div>Withdraws</div>
+            <div class="me-action-btn" onclick="showToast('ফান্ডিং হিস্টোরি নিচে দেখুন')"><div class="me-circle"><i class="fa-solid fa-credit-card"></i></div>Funding details</div>
+          </div>
+        </div>
+
+        <div class="wallet-grid">
+          <div class="wallet-box"><span>Recharge wallet</span><strong id="wRecharge">৳0</strong></div>
+          <div class="wallet-box"><span>Balance wallet</span><strong id="wBalance">৳0</strong></div>
+          <div class="wallet-box"><span>Total earnings</span><strong id="wTotal">৳0</strong></div>
+          <div class="wallet-box"><span>Team income</span><strong id="wTeam">৳0</strong></div>
+          <div class="wallet-box"><span>Income today</span><strong id="wToday">৳0</strong></div>
+          <div class="wallet-box"><span>Yesterday's earnings</span><strong id="wYest">৳0</strong></div>
+        </div>
+
+        <div class="menu-list">
+          <div class="menu-item" onclick="showToast('সক্রিয় প্রোডাক্ট: ' + (currentUser.products?.length || 0))"><span><i class="fa-solid fa-box"></i> My products</span><span id="myProdCount">0</span></div>
+          <div class="menu-item" onclick="openWithdrawHistory()"><span><i class="fa-solid fa-clock-rotate-left"></i> Withdraw history</span><i class="fa-solid fa-chevron-right"></i></div>
+          <div class="menu-item" onclick="openGiftModal()"><span><i class="fa-solid fa-gift"></i> Redeem bonus</span><i class="fa-solid fa-chevron-right"></i></div>
+          <div class="menu-item" onclick="switchPage('teams')"><span><i class="fa-solid fa-qrcode"></i> Invitation & QR</span><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+      </section>
+
+      <!-- DEPOSIT (NO BG) -->
+      <section id="page-deposit" class="page">
+        <div style="background:#fff; padding:16px; border-radius:16px; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+          <button class="btn btn-dark btn-sm" style="margin-bottom:12px;" onclick="switchPage('me')">← ফিরে যান</button>
+          <h3 style="color:var(--primary-dark); margin-bottom:10px;">ডিপোজিট / রিচার্জ</h3>
+          <label>পেমেন্ট মেথড</label>
+          <select id="depMethod"><option value="Nagad">নগদ (Nagad)</option><option value="bKash">বিকাশ (bKash)</option></select>
+          <label>টাকার পরিমাণ (৳)</label><input type="number" id="depAmount" placeholder="যেমন: 2900" />
+          <label>ট্রানজেকশন আইডি (TrxID)</label><input type="text" id="depTrx" placeholder="TrxID লিখুন" />
+          <button class="btn" onclick="submitDeposit()">রিচার্জ রিকোয়েস্ট পাঠান</button>
+        </div>
+      </section>
+
+      <!-- WITHDRAW (NO BG) -->
+      <section id="page-withdraw" class="page">
+        <div style="background:#fff; padding:16px; border-radius:16px; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+          <button class="btn btn-dark btn-sm" style="margin-bottom:12px;" onclick="switchPage('me')">← ফিরে যান</button>
+          <h3 style="color:var(--primary-dark); margin-bottom:10px;">উত্তোলন (Withdraw)</h3>
+          <label>মেথড নির্বাচন করুন</label>
+          <select id="wdMethod"><option value="Nagad">নগদ (Nagad)</option><option value="bKash">বিকাশ (bKash)</option></select>
+          <label>নগদ/বিকাশ নম্বর</label><input type="text" id="wdNumber" placeholder="01XXXXXXXXX" />
+          <label>উত্তোলনের পরিমাণ (৳)</label><input type="number" id="wdAmount" placeholder="যেমন: 500" />
+          <button class="btn" onclick="submitWithdraw()">উত্তোলন রিকোয়েস্ট পাঠান</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <div class="nav-btn active" data-page="home" onclick="switchPage('home')"><i class="fa-solid fa-house"></i>Home</div>
+      <div class="nav-btn" data-page="product" onclick="switchPage('product')"><i class="fa-solid fa-layer-group"></i>Product</div>
+      <div class="nav-btn" data-page="teams" onclick="switchPage('teams')"><i class="fa-solid fa-users"></i>My teams</div>
+      <div class="nav-btn" data-page="news" onclick="switchPage('news')"><i class="fa-solid fa-newspaper"></i>News</div>
+      <div class="nav-btn" data-page="me" onclick="switchPage('me')"><i class="fa-solid fa-user"></i>Me</div>
+    </nav>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="adminPanel">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="admin-side-btn active" onclick="showAdminTab('dash', this)"><i class="fa-solid fa-house"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('users', this)"><i class="fa-solid fa-users"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('recharge', this)"><i class="fa-solid fa-bolt"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('withdraw', this)"><i class="fa-solid fa-credit-card"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('edituser', this)"><i class="fa-solid fa-user-pen"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('news', this)"><i class="fa-solid fa-bullhorn"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('gift', this)"><i class="fa-solid fa-gift"></i></div>
+        <div class="admin-side-btn" onclick="logout()" style="margin-top:auto; background:#dc2626; color:#fff;"><i class="fa-solid fa-right-from-bracket"></i></div>
+      </aside>
+
+      <div class="admin-main">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2>Admin Dashboard</h2>
+          <button class="btn btn-dark btn-sm" onclick="logout()">লগআউট</button>
+        </div>
+
+        <div id="atab-dash" class="atab">
+          <div class="admin-stats">
+            <div class="stat-card stat-blue"><span>Total Users</span><h3 id="statUsers">0</h3></div>
+            <div class="stat-card stat-green"><span>Recharge Requests</span><h3 id="statRech">0</h3></div>
+            <div class="stat-card stat-purple"><span>Withdraw Requests</span><h3 id="statWd">0</h3></div>
+            <div class="stat-card stat-orange"><span>Gift Codes</span><h3 id="statGift">0</h3></div>
+          </div>
+          <h4>Recent Recharge Requests</h4>
+          <div class="table-wrap" id="dashRecentTable" style="margin-top:8px;"></div>
+        </div>
+
+        <div id="atab-users" class="atab" style="display:none;"><h3 style="margin-bottom:10px;">All Users</h3><div class="table-wrap" id="allUsersTable"></div></div>
+        <div id="atab-recharge" class="atab" style="display:none;"><h3 style="margin-bottom:10px;">Recharge Requests</h3><div class="table-wrap" id="rechargeTable"></div></div>
+        <div id="atab-withdraw" class="atab" style="display:none;"><h3 style="margin-bottom:10px;">Withdraw Requests</h3><div class="table-wrap" id="withdrawTable"></div></div>
+
+        <div id="atab-edituser" class="atab" style="display:none;">
+          <h3 style="margin-bottom:10px;">Edit User</h3>
+          <input type="text" id="searchUserKey" placeholder="নম্বর অথবা UID লিখে সার্চ দিন" />
+          <button class="btn btn-sm" onclick="findUserToEdit()" style="margin-bottom:12px;">সার্চ করুন</button>
+          <div id="editUserBox" style="display:none; background:#fff; padding:14px; border-radius:12px;">
+            <input type="hidden" id="editUid" />
+            <label>ফোন নম্বর</label><input type="text" id="editPhone" />
+            <label>পাসওয়ার্ড</label><input type="text" id="editPass" />
+            <label>ব্যালেন্স (৳)</label><input type="number" id="editBalance" />
+            <label>একাউন্ট স্ট্যাটাস</label>
+            <select id="editFrozen"><option value="false">Active</option><option value="true">Frozen (ব্লক)</option></select>
+            <button class="btn" onclick="saveEditedUser()">আপডেট করুন</button>
+          </div>
+        </div>
+
+        <div id="atab-news" class="atab" style="display:none;">
+          <h3 style="margin-bottom:10px;">Announcement (News এ দেখাবে)</h3>
+          <div style="background:#fff; padding:14px; border-radius:12px; margin-bottom:12px;">
+            <input type="hidden" id="newsEditId" />
+            <label>শিরোনাম</label><input type="text" id="newsTitle" placeholder="ঘোষণার শিরোনাম" />
+            <label>বিস্তারিত</label><textarea id="newsBody" rows="3" placeholder="বিস্তারিত লিখুন"></textarea>
+            <button class="btn" onclick="saveAnnouncement()">পোস্ট / আপডেট করুন</button>
+          </div>
+          <div id="adminNewsList"></div>
+        </div>
+
+        <div id="atab-gift" class="atab" style="display:none;">
+          <h3 style="margin-bottom:10px;">Create Gift Code</h3>
+          <div style="background:#fff; padding:14px; border-radius:12px; margin-bottom:12px;">
+            <label>গিফট কোড</label><input type="text" id="gcCode" placeholder="যেমন: MB500" />
+            <label>টাকার পরিমাণ (৳)</label><input type="number" id="gcAmount" placeholder="100" />
+            <label>কতজন নিতে পারবে (Limit)</label><input type="number" id="gcLimit" placeholder="10" />
+            <button class="btn" onclick="createGiftCode()">কোড তৈরি করুন</button>
+          </div>
+          <div id="adminGiftList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== FIREBASE & ADMIN CONFIG ======
+    const DB_URL = "https://mercedes-benz-c8cc9-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const ADMIN_EMAIL = "admin@gmail.com";
+    const ADMIN_PASS = "admin1234";
+
+    async function dbGet(path) {
+      try {
+        const res = await fetch(`${DB_URL}/${path}.json`);
+        return await res.json();
+      } catch (e) { return null; }
+    }
+    async function dbSet(path, data) {
+      return await fetch(`${DB_URL}/${path}.json`, {
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+      });
+    }
+    async function dbUpdate(path, data) {
+      return await fetch(`${DB_URL}/${path}.json`, {
+        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+      });
+    }
+
+    let users = {};
+    let recharges = {};
+    let withdraws = {};
+    let announcements = {};
+    let giftCodes = {};
+    let currentUser = null;
+
+    const products = [
+      { name: 'Tools-2900', price: 2900, days: 46, daily: 197.2, total: 9071.2, limit: 3 },
+      { name: 'Tools-6800', price: 6800, days: 48, daily: 489.6, total: 23500.8, limit: 3 },
+      { name: 'Tools-14200', price: 14200, days: 50, daily: 1050.8, total: 52540, limit: 3 },
+      { name: 'Tools-26500', price: 26500, days: 52, daily: 2014, total: 104728, limit: 3 }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2600);
+    }
+    function togglePass(id) {
+      const el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+    function switchAuth(mode) {
+      document.getElementById('signupBox').style.display = mode === 'signup' ? 'block' : 'none';
+      document.getElementById('loginBox').style.display = mode === 'login' ? 'block' : 'none';
+    }
+
+    // URL থেকে রেফারেল কোড অটো-ফিল
+    const urlRef = new URLSearchParams(location.search).get('ref');
+    if (urlRef) document.getElementById('suRef').value = urlRef;
+
+    async function loadAllData() {
+      users = (await dbGet('users')) || {};
+      recharges = (await dbGet('recharges')) || {};
+      withdraws = (await dbGet('withdraws')) || {};
+      announcements = (await dbGet('announcements')) || {};
+      giftCodes = (await dbGet('giftCodes')) || {};
+    }
+
+    // ====== SIGN UP (৳100 BONUS) ======
+    async function handleSignup() {
+      const name = document.getElementById('suName').value.trim();
+      const phone = document.getElementById('suPhone').value.trim();
+      const pass = document.getElementById('suPass').value;
+      const pass2 = document.getElementById('suPass2').value;
+      const referredBy = document.getElementById('suRef').value.trim();
+
+      if (!name || !phone || !pass) return showToast('সব তথ্য পূরণ করুন');
+      if (pass !== pass2) return showToast('পাসওয়ার্ড মেলেনি!');
+
+      await loadAllData();
+      const exists = Object.values(users).find(u => u.phone === phone);
+      if (exists) return showToast('এই নম্বর দিয়ে আগেই একাউন্ট খোলা হয়েছে!');
+
+      const uid = String(Math.floor(100000 + Math.random() * 900000));
+      const refCode = 'MB' + uid.slice(-4);
+      const newUser = {
+        uid, name, phone, pass, refCode,
+        referredBy: referredBy || null,
+        rechargeWallet: 0,
+        balance: 100,       // সাইন আপ বোনাস ৳100
+        totalEarnings: 100,
+        teamIncome: 0, today: 0, yesterday: 0,
+        frozen: false, products: []
+      };
+
+      await dbSet(`users/${uid}`, newUser);
+      users[uid] = newUser;
+      currentUser = newUser;
+      showToast('অভিনন্দন! সাইন আপ বোনাস ৳100 পেয়েছেন।');
+      enterUserApp();
+    }
+
+    // ====== LOGIN (USER OR ADMIN) ======
+    async function handleLogin() {
+      const userKey = document.getElementById('liUser').value.trim();
+      const pass = document.getElementById('liPass').value;
+
+      if (!userKey || !pass) return showToast('তথ্য দিন');
+
+      // অ্যাডমিন জিমেইল ও পাসওয়ার্ড চেক
+      if (userKey.toLowerCase() === ADMIN_EMAIL && pass === ADMIN_PASS) {
+        await loadAllData();
+        document.getElementById('authScreen').style.display = 'none';
+        document.getElementById('mainApp').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        renderAdmin();
+        showToast('অ্যাডমিন প্যানেলে স্বাগতম!');
+        return;
+      }
+
+      await loadAllData();
+      const u = Object.values(users).find(x => x.phone === userKey && x.pass === pass);
+      if (!u) return showToast('নম্বর বা পাসওয়ার্ড ভুল!');
+      if (u.frozen) return showToast('আপনার একাউন্টটি ফ্রিজ করা হয়েছে!');
+
+      currentUser = u;
+      enterUserApp();
+    }
+
+    function enterUserApp() {
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('mainApp').style.display = 'block';
+      document.body.classList.remove('no-bg');
+      renderAll();
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('mainApp').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('authScreen').style.display = 'flex';
+      document.body.classList.add('no-bg');
+    }
+
+    function switchPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+      if (page === 'deposit' || page === 'withdraw') document.body.classList.add('no-bg');
+      else document.body.classList.remove('no-bg');
+      renderAll();
+    }
+
+    function toggleSalaryTab(tab, el) {
+      document.querySelectorAll('.salary-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('salaryContent').style.display = tab === 'salary' ? 'block' : 'none';
+      document.getElementById('ruleContent').style.display = tab === 'rule' ? 'block' : 'none';
+    }
+    function filterProd(el) {
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function renderProducts() {
+      document.getElementById('productList').innerHTML = products.map(p => `
+        <div class="prod-card">
+          <div class="prod-top">
+            <div class="prod-img"><i class="fa-solid fa-car"></i></div>
+            <div class="prod-info">
+              <div class="prod-head"><span class="prod-title">${p.name}</span><span class="price-badge">Price: ৳${p.price}</span></div>
+              <div class="prod-row"><span>Validity period</span><strong>${p.days} days</strong></div>
+              <div class="prod-row"><span>Every 1 days</span><strong>৳${p.daily}</strong></div>
+              <div class="prod-row"><span>Total earnings</span><strong>৳${p.total}</strong></div>
+              <div class="prod-row"><span>Purchase limit</span><strong>${p.limit}</strong></div>
+            </div>
+          </div>
+          <button class="btn" onclick="joinProduct('${p.name}', ${p.price})">Join now</button>
+        </div>`).join('');
+    }
+
+    async function joinProduct(name, price) {
+      if (currentUser.balance < price) return showToast('পর্যাপ্ত ব্যালেন্স নেই! রিচার্জ করুন।');
+      currentUser.balance -= price;
+      currentUser.products = currentUser.products || [];
+      currentUser.products.push(name);
+      await dbUpdate(`users/${currentUser.uid}`, { balance: currentUser.balance, products: currentUser.products });
+      showToast(name + ' সফলভাবে চালু হয়েছে!');
+      renderAll();
+    }
+
+    function copyRef() {
+      const i = document.getElementById('myRefLink'); i.select();
+      navigator.clipboard?.writeText(i.value);
+      showToast('রেফার লিংক কপি হয়েছে!');
+    }
+
+    function renderTeams() {
+      if (!currentUser) return;
+      document.getElementById('myRefLink').value = location.origin + location.pathname + '?ref=' + currentUser.refCode;
+      const myRefs = Object.values(users).filter(u => u.referredBy === currentUser.refCode);
+      const valid = myRefs.filter(u => (u.rechargeWallet || 0) > 0);
+      const invalid = myRefs.filter(u => (u.rechargeWallet || 0) <= 0);
+      document.getElementById('teamTotalCount').textContent = myRefs.length;
+      document.getElementById('validCount').textContent = valid.length;
+      document.getElementById('invalidCount').textContent = invalid.length;
+      document.getElementById('weekInvCount').textContent = valid.length;
+      document.getElementById('teamCommText').textContent = '৳' + (currentUser.teamIncome || 0);
+      document.getElementById('validList').innerHTML = valid.length ? valid.map(u => `• ${u.phone} (ডিপোজিট: ৳${u.rechargeWallet})`).join('<br>') : 'কোনো বৈধ মেম্বার নেই';
+      document.getElementById('invalidList').innerHTML = invalid.length ? invalid.map(u => `• ${u.phone} (ডিপোজিট করেনি)`).join('<br>') : 'কোনো অবৈধ মেম্বার নেই';
+    }
+
+    function renderNews() {
+      const list = Object.values(announcements).reverse();
+      document.getElementById('newsList').innerHTML = list.length ? list.map(a => `
+        <div class="glass-card">
+          <div style="font-weight:800; color:var(--primary-dark); margin-bottom:4px;">${a.title}</div>
+          <p style="font-size:0.84rem; color:#334155; margin-bottom:6px;">${a.body}</p>
+          <span style="font-size:0.72rem; color:var(--muted);">${a.date || ''}</span>
+        </div>`).join('') : '<div class="glass-card">কোনো ঘোষণা নেই</div>';
+    }
+
+    function renderMe() {
+      if (!currentUser) return;
+      document.getElementById('mePhone').textContent = currentUser.phone;
+      document.getElementById('meUid').textContent = currentUser.uid;
+      document.getElementById('meCode').textContent = currentUser.refCode;
+      document.getElementById('wRecharge').textContent = '৳' + (currentUser.rechargeWallet || 0);
+      document.getElementById('wBalance').textContent = '৳' + (currentUser.balance || 0);
+      document.getElementById('wTotal').textContent = '৳' + (currentUser.totalEarnings || 0);
+      document.getElementById('wTeam').textContent = '৳' + (currentUser.teamIncome || 0);
+      document.getElementById('wToday').textContent = '৳' + (currentUser.today || 0);
+      document.getElementById('wYest').textContent = '৳' + (currentUser.yesterday || 0);
+      document.getElementById('myProdCount').textContent = (currentUser.products || []).length;
+    }
+
+    async function submitDeposit() {
+      const amount = Number(document.getElementById('depAmount').value);
+      const trx = document.getElementById('depTrx').value.trim();
+      const method = document.getElementById('depMethod').value;
+      if (!amount || !trx) return showToast('সব তথ্য সঠিকভাবে দিন');
+      const id = 'R' + Date.now();
+      const obj = { id, uid: currentUser.uid, phone: currentUser.phone, method, amount, trx, status: 'Pending' };
+      await dbSet(`recharges/${id}`, obj);
+      recharges[id] = obj;
+      document.getElementById('depAmount').value = '';
+      document.getElementById('depTrx').value = '';
+      showToast('রিচার্জ রিকোয়েস্ট পাঠানো হয়েছে!');
+      switchPage('me');
+    }
+
+    async function submitWithdraw() {
+      const amount = Number(document.getElementById('wdAmount').value);
+      const number = document.getElementById('wdNumber').value.trim();
+      const method = document.getElementById('wdMethod').value;
+      if (!amount || !number) return showToast('সব তথ্য সঠিকভাবে দিন');
+      if (amount > currentUser.balance) return showToast('পর্যাপ্ত ব্যালেন্স নেই');
+      const id = 'W' + Date.now();
+      const obj = { id, uid: currentUser.uid, phone: currentUser.phone, method, number, amount, status: 'Pending' };
+      await dbSet(`withdraws/${id}`, obj);
+      withdraws[id] = obj;
+      document.getElementById('wdAmount').value = '';
+      document.getElementById('wdNumber').value = '';
+      showToast('উত্তোলন রিকোয়েস্ট পাঠানো হয়েছে!');
+      switchPage('me');
+    }
+
+    async function openGiftModal() {
+      const code = prompt('আপনার গিফট কোড লিখুন:');
+      if (!code) return;
+      await loadAllData();
+      const g = giftCodes[code.trim().toUpperCase()];
+      if (!g) return showToast('ভুল গিফট কোড!');
+      if ((g.used || 0) >= g.limit) return showToast('এই কোডের লিমিট শেষ!');
+      g.used = (g.used || 0) + 1;
+      currentUser.balance += Number(g.amount);
+      currentUser.totalEarnings += Number(g.amount);
+      await dbUpdate(`giftCodes/${g.code}`, { used: g.used });
+      await dbUpdate(`users/${currentUser.uid}`, { balance: currentUser.balance, totalEarnings: currentUser.totalEarnings });
+      showToast('অভিনন্দন! ৳' + g.amount + ' বোনাস পেয়েছেন।');
+      renderAll();
+    }
+
+    function openWithdrawHistory() {
+      const myWd = Object.values(withdraws).filter(w => w.uid === currentUser.uid);
+      if (!myWd.length) return showToast('কোনো উত্তোলন হিস্টোরি নেই');
+      alert(myWd.map(w => `${w.method} ${w.number} - ৳${w.amount} (${w.status})`).join('\n'));
+    }
+
+    /* ADMIN FUNCTIONS */
+    function showAdminTab(tab, el) {
+      document.querySelectorAll('.atab').forEach(t => t.style.display = 'none');
+      document.getElementById('atab-' + tab).style.display = 'block';
+      document.querySelectorAll('.admin-side-btn').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      const uArr = Object.values(users);
+      const rArr = Object.values(recharges).reverse();
+      const wArr = Object.values(withdraws).reverse();
+      const gArr = Object.values(giftCodes);
+      const aArr = Object.values(announcements).reverse();
+
+      document.getElementById('statUsers').textContent = uArr.length;
+      document.getElementById('statRech').textContent = rArr.filter(r => r.status === 'Pending').length;
+      document.getElementById('statWd').textContent = wArr.filter(w => w.status === 'Pending').length;
+      document.getElementById('statGift').textContent = gArr.length;
+
+      document.getElementById('allUsersTable').innerHTML = `<table><tr><th>UID</th><th>Phone</th><th>Balance</th><th>Status</th></tr>
+        ${uArr.map(u => `<tr><td>${u.uid}</td><td>${u.phone}</td><td>৳${u.balance}</td><td>${u.frozen ? '<span class="badge badge-no">Frozen</span>' : '<span class="badge badge-ok">Active</span>'}</td></tr>`).join('')}</table>`;
+
+      const rHtml = `<table><tr><th>User</th><th>Amount</th><th>TrxID</th><th>Action</th></tr>
+        ${rArr.map(r => `<tr><td>${r.phone}</td><td>৳${r.amount}</td><td>${r.trx}</td>
+          <td>${r.status === 'Pending'
+            ? `<button class="btn btn-sm" onclick="approveRecharge('${r.id}')">Approve</button> <button class="btn btn-danger btn-sm" onclick="rejectRecharge('${r.id}')">Reject</button>`
+            : `<span class="badge ${r.status === 'Approved' ? 'badge-ok' : 'badge-no'}">${r.status}</span>`}</td></tr>`).join('')}</table>`;
+      document.getElementById('rechargeTable').innerHTML = rHtml;
+      document.getElementById('dashRecentTable').innerHTML = rHtml;
+
+      document.getElementById('withdrawTable').innerHTML = `<table><tr><th>Number</th><th>Method</th><th>Amount</th><th>Action</th></tr>
+        ${wArr.map(w => `<tr><td>${w.number}</td><td>${w.method}</td><td>৳${w.amount}</td>
+          <td>${w.status === 'Pending'
+            ? `<button class="btn btn-sm" onclick="approveWithdraw('${w.id}')">Approve</button> <button class="btn btn-danger btn-sm" onclick="rejectWithdraw('${w.id}')">Reject</button>`
+            : `<span class="badge ${w.status === 'Approved' ? 'badge-ok' : 'badge-no'}">${w.status}</span>`}</td></tr>`).join('')}</table>`;
+
+      document.getElementById('adminNewsList').innerHTML = aArr.map(a => `
+        <div style="background:#fff; padding:10px; border-radius:10px; margin-bottom:8px;">
+          <strong>${a.title}</strong><p style="font-size:0.8rem; color:#475569; margin:4px 0;">${a.body}</p>
+          <button class="btn btn-sm" onclick="editNews('${a.id}')">Edit</button>
+        </div>`).join('');
+
+      document.getElementById('adminGiftList').innerHTML = gArr.map(g => `
+        <div style="background:#fff; padding:10px; border-radius:10px; margin-bottom:8px; display:flex; justify-content:space-between;">
+          <span><strong>${g.code}</strong> — ৳${g.amount}</span><span>Used: ${g.used || 0}/${g.limit}</span>
+        </div>`).join('');
+    }
+
+    async function approveRecharge(id) {
+      const r = recharges[id]; if (!r || r.status !== 'Pending') return;
+      r.status = 'Approved';
+      await dbUpdate(`recharges/${id}`, { status: 'Approved' });
+      const u = users[r.uid];
+      if (u) {
+        u.rechargeWallet = (u.rechargeWallet || 0) + Number(r.amount);
+        u.balance = (u.balance || 0) + Number(r.amount);
+        await dbUpdate(`users/${u.uid}`, { rechargeWallet: u.rechargeWallet, balance: u.balance });
+        if (u.referredBy) {
+          const ref = Object.values(users).find(x => x.refCode === u.referredBy);
+          if (ref) {
+            const comm = Math.round(r.amount * 0.12);
+            ref.teamIncome = (ref.teamIncome || 0) + comm;
+            ref.balance = (ref.balance || 0) + comm;
+            ref.totalEarnings = (ref.totalEarnings || 0) + comm;
+            await dbUpdate(`users/${ref.uid}`, { teamIncome: ref.teamIncome, balance: ref.balance, totalEarnings: ref.totalEarnings });
+          }
+        }
+      }
+      showToast('রিচার্জ Approve হয়েছে!');
+      renderAdmin();
+    }
+    async function rejectRecharge(id) {
+      if (recharges[id]) recharges[id].status = 'Rejected';
+      await dbUpdate(`recharges/${id}`, { status: 'Rejected' });
+      renderAdmin();
+    }
+    async function approveWithdraw(id) {
+      const w = withdraws[id]; if (!w || w.status !== 'Pending') return;
+      w.status = 'Approved';
+      await dbUpdate(`withdraws/${id}`, { status: 'Approved' });
+      const u = users[w.uid];
+      if (u && u.balance >= w.amount) {
+        u.balance -= Number(w.amount);
+        await dbUpdate(`users/${u.uid}`, { balance: u.balance });
+      }
+      showToast('উত্তোলন Approve হয়েছে!');
+      renderAdmin();
+    }
+    async function rejectWithdraw(id) {
+      if (withdraws[id]) withdraws[id].status = 'Rejected';
+      await dbUpdate(`withdraws/${id}`, { status: 'Rejected' });
+      renderAdmin();
+    }
+
+    function findUserToEdit() {
+      const key = document.getElementById('searchUserKey').value.trim();
+      const u = Object.values(users).find(x => x.phone === key || x.uid === key);
+      if (!u) return showToast('ইউজার পাওয়া যায়নি');
+      document.getElementById('editUserBox').style.display = 'block';
+      document.getElementById('editUid').value = u.uid;
+      document.getElementById('editPhone').value = u.phone;
+      document.getElementById('editPass').value = u.pass;
+      document.getElementById('editBalance').value = u.balance;
+      document.getElementById('editFrozen').value = String(!!u.frozen);
+    }
+    async function saveEditedUser() {
+      const uid = document.getElementById('editUid').value;
+      const updates = {
+        phone: document.getElementById('editPhone').value.trim(),
+        pass: document.getElementById('editPass').value.trim(),
+        balance: Number(document.getElementById('editBalance').value),
+        frozen: document.getElementById('editFrozen').value === 'true'
+      };
+      await dbUpdate(`users/${uid}`, updates);
+      Object.assign(users[uid], updates);
+      showToast('ইউজারের তথ্য আপডেট হয়েছে!');
+      renderAdmin();
+    }
+
+    async function saveAnnouncement() {
+      const id = document.getElementById('newsEditId').value || ('N' + Date.now());
+      const title = document.getElementById('newsTitle').value.trim();
+      const body = document.getElementById('newsBody').value.trim();
+      if (!title || !body) return showToast('শিরোনাম ও বিস্তারিত দিন');
+      const obj = { id, title, body, date: new Date().toLocaleDateString('bn-BD') };
+      await dbSet(`announcements/${id}`, obj);
+      announcements[id] = obj;
+      document.getElementById('newsEditId').value = '';
+      document.getElementById('newsTitle').value = '';
+      document.getElementById('newsBody').value = '';
+      showToast('Announcement সেভ হয়েছে!');
+      renderAdmin();
+    }
+    function editNews(id) {
+      const a = announcements[id]; if (!a) return;
+      document.getElementById('newsEditId').value = a.id;
+      document.getElementById('newsTitle').value = a.title;
+      document.getElementById('newsBody').value = a.body;
+    }
+
+    async function createGiftCode() {
+      const code = document.getElementById('gcCode').value.trim().toUpperCase();
+      const amount = Number(document.getElementById('gcAmount').value);
+      const limit = Number(document.getElementById('gcLimit').value);
+      if (!code || !amount || !limit) return showToast('সব তথ্য পূরণ করুন');
+      const obj = { code, amount, limit, used: 0 };
+      await dbSet(`giftCodes/${code}`, obj);
+      giftCodes[code] = obj;
+      document.getElementById('gcCode').value = '';
+      document.getElementById('gcAmount').value = '';
+      document.getElementById('gcLimit').value = '';
+      showToast('গিফট কোড তৈরি হয়েছে!');
+      renderAdmin();
+    }
+
+    function renderAll() {
+      renderProducts();
+      renderTeams();
+      renderNews();
+      renderMe();
+    }
+  </script>
+</body>
+</html>
