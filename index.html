@@ -16,6 +16,7 @@
       --muted: #64748b;
       --danger: #dc2626;
       --bg-image: url('assets/bg-car.jpg');
+      --auth-banner-image: url('assets/auth-car.jpg');
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
@@ -37,11 +38,62 @@
     }
     body.auth-mode { padding-bottom: 0; }
 
+    /* 1% - 100% LOADING SCREEN */
+    #loaderScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(160deg, #063d21 0%, #0f7a44 55%, #09522d 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      padding: 24px;
+      text-align: center;
+    }
+    .loader-logo {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 16px;
+      background: rgba(255,255,255,0.12);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+    }
+    .loader-title { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.6px; margin-bottom: 4px; }
+    .loader-sub { font-size: 0.85rem; opacity: 0.9; margin-bottom: 22px; }
+    .loader-bar-wrap {
+      width: 100%;
+      max-width: 280px;
+      height: 12px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .loader-bar {
+      width: 1%;
+      height: 100%;
+      background: linear-gradient(90deg, #86efac, #ffffff);
+      border-radius: 999px;
+      transition: width 0.05s linear;
+    }
+    .loader-percent { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; }
+
     /* AUTH SCREEN */
     #authScreen {
       min-height: 100vh;
       background: linear-gradient(160deg, #09522d 0%, #0f7a44 45%, #ecfdf5 100%);
-      display: flex; justify-content: center; align-items: flex-start; padding: 18px 14px;
+      display: none;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px 14px;
     }
     .auth-card {
       width: 100%; max-width: 440px; background: #fff; border-radius: 22px;
@@ -55,11 +107,15 @@
     .lang-pill { background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; }
     .auth-hero {
       margin: 14px; border-radius: 16px;
-      background: linear-gradient(rgba(9,82,45,0.68), rgba(9,82,45,0.5)), var(--bg-image) center/cover;
-      color: #fff; padding: 20px 16px;
+      background: linear-gradient(rgba(9,82,45,0.62), rgba(9,82,45,0.45)), var(--auth-banner-image) center/cover no-repeat;
+      color: #fff; padding: 24px 16px;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-    .auth-hero h2 { font-size: 1.35rem; margin-bottom: 4px; }
-    .auth-hero p { font-size: 0.8rem; opacity: 0.92; }
+    .auth-hero h2 { font-size: 1.35rem; margin-bottom: 4px; text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+    .auth-hero p { font-size: 0.8rem; opacity: 0.95; text-shadow: 0 1px 6px rgba(0,0,0,0.35); }
     .bonus-banner {
       margin: 0 14px 14px; background: linear-gradient(135deg, #e6f5ed, #dcfce7);
       border: 1px solid #86efac; border-radius: 14px; padding: 12px 16px;
@@ -134,7 +190,11 @@
     .cat-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .prod-card { background: rgba(255,255,255,0.95); border-radius: 14px; padding: 12px; margin-bottom: 12px; border: 1px solid rgba(15,122,68,0.2); }
     .prod-top { display: flex; gap: 12px; margin-bottom: 10px; }
-    .prod-img { width: 82px; height: 82px; border-radius: 10px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.8rem; flex-shrink: 0; }
+    .prod-img {
+      width: 86px; height: 86px; border-radius: 10px; background: #e2e8f0;
+      overflow: hidden; flex-shrink: 0; border: 1px solid rgba(15,122,68,0.18);
+    }
+    .prod-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .prod-info { flex: 1; font-size: 0.8rem; }
     .prod-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .price-badge { background: var(--primary); color: #fff; padding: 3px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; }
@@ -229,6 +289,15 @@
 <body class="no-bg auth-mode">
 
   <div class="toast" id="toast"></div>
+
+  <!-- 1% - 100% LOADING SCREEN -->
+  <div id="loaderScreen">
+    <div class="loader-logo"><i class="fa-solid fa-car-side"></i></div>
+    <div class="loader-title">MERCEDES-BENZ</div>
+    <div class="loader-sub">লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+    <div class="loader-percent" id="loaderPercent">1%</div>
+  </div>
 
   <!-- AUTH SCREEN -->
   <div id="authScreen">
@@ -449,7 +518,7 @@
               <div class="dep-step"><span>• আপনার <strong id="instApp">bKash</strong> অ্যাপে যান</span></div>
               <div class="dep-step"><span>• বেছে নিন: <strong class="blue-text">Send Money</strong></span></div>
               <div class="dep-step">
-                <span>• নম্বর লিখুন: <strong id="instNumber">01349515180</strong></span>
+                <span>• নম্বর লিখুন: <strong id="instNumber">01890773299</strong></span>
                 <button type="button" class="copy-pill" onclick="copyText(document.getElementById('instNumber').textContent)">কপি</button>
               </div>
               <div class="dep-step">
@@ -595,10 +664,17 @@
     const ADMIN_PASS = "Robiul11554";
 
     const DEPOSIT_NUMBERS = {
-      bKash: "01349515180",
-      Nagad: "01324810029"
+      bKash: "01890773299",
+      Nagad: "01773170184"
     };
     let selectedDepMethod = "bKash";
+
+    // ৩ ক্যাটাগরির প্রোডাক্টের আলাদা ৩টি ছবি
+    const CATEGORY_IMAGES = {
+      "Bestselling Series": "assets/prod-bestselling.jpg",
+      "Special Collection": "assets/prod-special.jpg",
+      "Classic": "assets/prod-classic.jpg"
+    };
 
     const DEFAULT_PRODUCTS = {
       P1: { id: 'P1', name: 'Tools-2900', category: 'Bestselling Series', price: 2900, days: 46, daily: 197.2, total: 9071.2, limit: 3 },
@@ -606,6 +682,25 @@
       P3: { id: 'P3', name: 'Tools-14200', category: 'Special Collection', price: 14200, days: 50, daily: 1050.8, total: 52540, limit: 3 },
       P4: { id: 'P4', name: 'Tools-26500', category: 'Classic', price: 26500, days: 52, daily: 2014, total: 104728, limit: 3 }
     };
+
+    // 1% - 100% লোডিং অ্যানিমেশন (প্রায় ২ সেকেন্ড)
+    (function startLoader() {
+      let pct = 1;
+      const bar = document.getElementById('loaderBar');
+      const txt = document.getElementById('loaderPercent');
+      const timer = setInterval(() => {
+        pct += 1;
+        bar.style.width = pct + '%';
+        txt.textContent = pct + '%';
+        if (pct >= 100) {
+          clearInterval(timer);
+          setTimeout(() => {
+            document.getElementById('loaderScreen').style.display = 'none';
+            document.getElementById('authScreen').style.display = 'flex';
+          }, 120);
+        }
+      }, 20);
+    })();
 
     async function dbGet(path) {
       try { const res = await fetch(`${DB_URL}/${path}.json`); return await res.json(); } catch (e) { return null; }
@@ -752,13 +847,18 @@
     function renderProducts() {
       const list = Object.values(products).filter(p => !activeProductCategory || p.category === activeProductCategory);
       const target = list.length ? list : Object.values(products);
-      document.getElementById('productList').innerHTML = target.map(p => `
+      document.getElementById('productList').innerHTML = target.map(p => {
+        const cat = p.category || 'Bestselling Series';
+        const imgSrc = CATEGORY_IMAGES[cat] || CATEGORY_IMAGES['Bestselling Series'];
+        return `
         <div class="prod-card">
           <div class="prod-top">
-            <div class="prod-img"><i class="fa-solid fa-car"></i></div>
+            <div class="prod-img">
+              <img src="${imgSrc}" alt="${cat}" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\\'fa-solid fa-car\\' style=\\'font-size:2rem;color:#0f7a44;display:flex;align-items:center;justify-content:center;height:100%;\\'></i>';" />
+            </div>
             <div class="prod-info">
               <div class="prod-head"><span class="prod-title">${p.name}</span><span class="price-badge">Price: ৳${p.price}</span></div>
-              <div class="prod-row"><span>Category</span><strong>${p.category || 'Bestselling Series'}</strong></div>
+              <div class="prod-row"><span>Category</span><strong>${cat}</strong></div>
               <div class="prod-row"><span>Validity period</span><strong>${p.days} days</strong></div>
               <div class="prod-row"><span>Every 1 days</span><strong>৳${p.daily}</strong></div>
               <div class="prod-row"><span>Total earnings</span><strong>৳${p.total}</strong></div>
@@ -766,7 +866,8 @@
             </div>
           </div>
           <button class="btn" onclick="joinProduct('${p.name}', ${p.price})">Join now</button>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
     async function joinProduct(name, price) {
