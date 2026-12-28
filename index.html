@@ -15,7 +15,7 @@
       --dark: #0f172a;
       --muted: #64748b;
       --danger: #dc2626;
-      --bg-image: url('bg-car.jpg'); /* আপনার গাড়ির ছবিটি একই ফোল্ডারে bg-car.jpg নামে রাখুন */
+      --bg-image: url('assets/bg-car.jpg');
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
@@ -31,114 +31,64 @@
       padding-bottom: 78px;
     }
 
-    /* ডিপোজিট, উত্তোলন ও অথ পেজে ব্যাকগ্রাউন্ড ছবি থাকবে না */
     body.no-bg {
       background-image: none !important;
       background-color: #f0fdf4 !important;
-      padding-bottom: 0;
     }
+    body.auth-mode { padding-bottom: 0; }
 
-    /* AUTH PAGE (SIGN UP & LOGIN) */
+    /* AUTH SCREEN */
     #authScreen {
       min-height: 100vh;
       background: linear-gradient(160deg, #09522d 0%, #0f7a44 45%, #ecfdf5 100%);
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 18px 14px;
+      display: flex; justify-content: center; align-items: flex-start; padding: 18px 14px;
     }
     .auth-card {
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.18);
+      width: 100%; max-width: 440px; background: #fff; border-radius: 22px;
+      overflow: hidden; box-shadow: 0 14px 36px rgba(0,0,0,0.18);
     }
     .auth-top {
-      background: #09522d;
-      color: #fff;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: #09522d; color: #fff; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
     }
     .auth-brand { font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
     .lang-pill { background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; }
     .auth-hero {
-      margin: 14px;
-      border-radius: 16px;
+      margin: 14px; border-radius: 16px;
       background: linear-gradient(rgba(9,82,45,0.68), rgba(9,82,45,0.5)), var(--bg-image) center/cover;
-      color: #fff;
-      padding: 20px 16px;
+      color: #fff; padding: 20px 16px;
     }
     .auth-hero h2 { font-size: 1.35rem; margin-bottom: 4px; }
     .auth-hero p { font-size: 0.8rem; opacity: 0.92; }
     .bonus-banner {
-      margin: 0 14px 14px;
-      background: linear-gradient(135deg, #e6f5ed, #dcfce7);
-      border: 1px solid #86efac;
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      margin: 0 14px 14px; background: linear-gradient(135deg, #e6f5ed, #dcfce7);
+      border: 1px solid #86efac; border-radius: 14px; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center;
     }
     .bonus-banner span { font-size: 0.82rem; color: #166534; font-weight: 700; display: block; }
     .bonus-banner strong { font-size: 1.6rem; color: #09522d; }
     .bonus-banner i { font-size: 2.2rem; color: #16a34a; }
     .auth-form { padding: 0 16px 20px; }
     .auth-label { font-size: 0.8rem; font-weight: 700; color: #1e293b; margin-bottom: 4px; display: block; }
-    .auth-input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      margin-bottom: 12px;
-    }
+    .auth-input-wrap { position: relative; display: flex; align-items: center; margin-bottom: 12px; }
     .auth-input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: #1e3a34;
-      color: #ffffff;
-      font-size: 0.9rem;
-      outline: none;
+      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid #cbd5e1;
+      background: #1e3a34; color: #fff; font-size: 0.9rem; outline: none;
     }
     .auth-input::placeholder { color: #cbd5e1; }
-    .eye-btn {
-      position: absolute;
-      right: 12px;
-      color: #cbd5e1;
-      cursor: pointer;
-    }
+    .eye-btn { position: absolute; right: 12px; color: #cbd5e1; cursor: pointer; }
     .ref-badge {
-      position: absolute;
-      right: 8px;
-      background: #16a34a;
-      color: #fff;
-      font-size: 0.7rem;
-      padding: 3px 8px;
-      border-radius: 12px;
-      font-weight: 700;
+      position: absolute; right: 8px; background: #16a34a; color: #fff;
+      font-size: 0.7rem; padding: 3px 8px; border-radius: 12px; font-weight: 700;
     }
-    .auth-switch {
-      text-align: center;
-      margin-top: 12px;
-      font-size: 0.85rem;
-      color: #475569;
-    }
+    .auth-switch { text-align: center; margin-top: 12px; font-size: 0.85rem; color: #475569; }
     .auth-switch a { color: var(--primary); font-weight: 800; cursor: pointer; text-decoration: none; }
 
     /* MAIN APP */
     #mainApp { display: none; }
-
     .topbar {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(15, 122, 68, 0.95);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      padding: 12px 16px;
+      position: sticky; top: 0; z-index: 50; background: rgba(15, 122, 68, 0.95);
+      backdrop-filter: blur(8px); color: #fff; padding: 12px 16px;
       display: flex; justify-content: space-between; align-items: center;
       box-shadow: 0 2px 10px rgba(0,0,0,0.12);
     }
@@ -211,6 +161,30 @@
     .menu-item { padding: 13px 14px; color: #fff; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.18); cursor: pointer; font-weight: 600; font-size: 0.88rem; }
     .menu-item:last-child { border-bottom: none; }
 
+    /* DEPOSIT SWITCHER UI */
+    .dep-wrapper { max-width: 440px; margin: 0 auto; }
+    .dep-card { background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 6px 20px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; }
+    .dep-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+    .dep-presets button { padding: 7px 4px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .dep-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .dep-tab { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 12px; font-weight: 800; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .dep-tab.active { border-color: #2563eb; background: #eff6ff; color: #0f172a; }
+    .badge-bkash { background: #e2136e; color: #fff; padding: 2px 7px; border-radius: 6px; font-size: 0.75rem; }
+    .badge-nagad { background: #f97316; color: #fff; padding: 2px 7px; border-radius: 6px; font-size: 0.75rem; }
+    .dep-steps { border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; margin-bottom: 16px; }
+    .dep-step { padding: 13px 14px; border-bottom: 1px solid #eef2f7; display: flex; justify-content: space-between; align-items: center; font-size: 0.92rem; color: #0f172a; }
+    .dep-step:last-child { border-bottom: none; }
+    .blue-text { color: #2563eb; }
+    .copy-pill { border: 1px solid #cbd5e1; background: #fff; color: #1e293b; padding: 5px 12px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .trx-label { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+    .trx-label span { color: #ef4444; }
+    .trx-input { border: 2px solid #93c5fd !important; border-radius: 14px !important; padding: 14px !important; font-size: 1rem !important; }
+    .submit-blue-btn {
+      width: 100%; border: none; border-radius: 16px; padding: 15px;
+      background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff;
+      font-size: 1.05rem; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px rgba(37,99,235,0.25);
+    }
+
     input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; font-size: 0.9rem; }
     label { font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 4px; color: #334155; }
 
@@ -226,7 +200,7 @@
     /* ADMIN PANEL */
     #adminPanel { display: none; position: fixed; inset: 0; z-index: 100; background: #f1f5f9; overflow-y: auto; }
     .admin-layout { display: flex; min-height: 100vh; }
-    .admin-sidebar { width: 68px; background: #0f172a; color: #fff; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 14px; flex-shrink: 0; }
+    .admin-sidebar { width: 68px; background: #0f172a; color: #fff; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 12px; flex-shrink: 0; }
     .admin-side-btn { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #94a3b8; font-size: 1.1rem; }
     .admin-side-btn.active { background: #2563eb; color: #fff; }
     .admin-main { flex: 1; padding: 14px; overflow-x: hidden; }
@@ -252,11 +226,11 @@
     }
   </style>
 </head>
-<body class="no-bg">
+<body class="no-bg auth-mode">
 
   <div class="toast" id="toast"></div>
 
-  <!-- AUTH SCREEN (SIGN UP / LOGIN) -->
+  <!-- AUTH SCREEN -->
   <div id="authScreen">
     <div class="auth-card">
       <div class="auth-top">
@@ -269,26 +243,18 @@
         <p>বিশ্বস্ত অটোমোবাইল ইনভেস্টমেন্ট ও উপার্জন প্ল্যাটফর্ম</p>
       </div>
 
-      <!-- SIGN UP VIEW -->
       <div id="signupBox">
         <div class="bonus-banner">
-          <div>
-            <span>নিবন্ধন বোনাস</span>
-            <strong>৳ 100</strong>
-          </div>
+          <div><span>নিবন্ধন বোনাস</span><strong>৳ 100</strong></div>
           <i class="fa-solid fa-gift"></i>
         </div>
 
         <div class="auth-form">
           <label class="auth-label">আপনার নাম</label>
-          <div class="auth-input-wrap">
-            <input class="auth-input" type="text" id="suName" placeholder="যেমন: রাফি আহমেদ" style="margin:0;" />
-          </div>
+          <div class="auth-input-wrap"><input class="auth-input" type="text" id="suName" placeholder="যেমন: রাফি আহমেদ" style="margin:0;" /></div>
 
           <label class="auth-label">ফোন নম্বর (বাংলাদেশ)</label>
-          <div class="auth-input-wrap">
-            <input class="auth-input" type="text" id="suPhone" placeholder="+880 17XXXXXXXX" style="margin:0;" />
-          </div>
+          <div class="auth-input-wrap"><input class="auth-input" type="text" id="suPhone" placeholder="+880 17XXXXXXXX" style="margin:0;" /></div>
 
           <label class="auth-label">পাসওয়ার্ড</label>
           <div class="auth-input-wrap">
@@ -297,9 +263,7 @@
           </div>
 
           <label class="auth-label">পাসওয়ার্ড নিশ্চিত করুন</label>
-          <div class="auth-input-wrap">
-            <input class="auth-input" type="password" id="suPass2" placeholder="পাসওয়ার্ড পুনরায় লিখুন" style="margin:0;" />
-          </div>
+          <div class="auth-input-wrap"><input class="auth-input" type="password" id="suPass2" placeholder="পাসওয়ার্ড পুনরায় লিখুন" style="margin:0;" /></div>
 
           <label class="auth-label">আমন্ত্রণ কোড</label>
           <div class="auth-input-wrap">
@@ -312,14 +276,11 @@
         </div>
       </div>
 
-      <!-- LOGIN VIEW -->
       <div id="loginBox" style="display:none;">
         <div class="auth-form" style="padding-top:6px;">
           <h3 style="color:var(--primary-dark); margin-bottom:12px; text-align:center;">লগইন করুন</h3>
           <label class="auth-label">ফোন নম্বর অথবা অ্যাডমিন জিমেইল</label>
-          <div class="auth-input-wrap">
-            <input class="auth-input" type="text" id="liUser" placeholder="017XXXXXXXX বা admin@gmail.com" style="margin:0;" />
-          </div>
+          <div class="auth-input-wrap"><input class="auth-input" type="text" id="liUser" placeholder="017XXXXXXXX বা admin gmail" style="margin:0;" /></div>
 
           <label class="auth-label">পাসওয়ার্ড</label>
           <div class="auth-input-wrap">
@@ -350,18 +311,10 @@
         </div>
 
         <div class="quick-bar">
-          <div class="quick-item" onclick="showToast('Telegram গ্রুপ লিংক যুক্ত করুন')">
-            <div class="quick-icon"><i class="fa-brands fa-telegram"></i></div><span>Telegram</span>
-          </div>
-          <div class="quick-item" onclick="switchPage('teams')">
-            <div class="quick-icon"><i class="fa-solid fa-envelope-open-text"></i></div><span>Invitation</span>
-          </div>
-          <div class="quick-item" onclick="showToast('অ্যাপ ডাউনলোড লিংক যুক্ত করুন')">
-            <div class="quick-icon"><i class="fa-solid fa-download"></i></div><span>Download</span>
-          </div>
-          <div class="quick-item" onclick="showToast('অনলাইন সাপোর্ট চালু হচ্ছে...')">
-            <div class="quick-icon"><i class="fa-solid fa-headset"></i></div><span>Online</span>
-          </div>
+          <div class="quick-item" onclick="showToast('Telegram গ্রুপ লিংক যুক্ত করুন')"><div class="quick-icon"><i class="fa-brands fa-telegram"></i></div><span>Telegram</span></div>
+          <div class="quick-item" onclick="switchPage('teams')"><div class="quick-icon"><i class="fa-solid fa-envelope-open-text"></i></div><span>Invitation</span></div>
+          <div class="quick-item" onclick="showToast('অ্যাপ ডাউনলোড লিংক যুক্ত করুন')"><div class="quick-icon"><i class="fa-solid fa-download"></i></div><span>Download</span></div>
+          <div class="quick-item" onclick="showToast('অনলাইন সাপোর্ট চালু হচ্ছে...')"><div class="quick-icon"><i class="fa-solid fa-headset"></i></div><span>Online</span></div>
         </div>
 
         <div class="salary-card">
@@ -380,7 +333,7 @@
             </div>
           </div>
           <div class="salary-body" id="ruleContent" style="display:none; font-size:0.82rem; line-height:1.5;">
-            • প্রতি সপ্তাহে আপনার রেফার লিংক থেকে নতুন বৈধ মেম্বার (যারা ডিপোজিট করবে) যুক্ত হলে Weekly Salary পাবেন।<br>
+            • প্রতি সপ্তাহে আপনার রেফার লিংক থেকে নতুন বৈধ মেম্বার যুক্ত হলে Weekly Salary পাবেন।<br>
             • প্রতিটি সফল ডিপোজিটের ওপর সরাসরি <strong>12% রেফারেল কমিশন</strong> পাবেন।
           </div>
         </div>
@@ -396,9 +349,9 @@
       <!-- PRODUCT -->
       <section id="page-product" class="page">
         <div class="cat-tabs">
-          <div class="cat-tab active" onclick="filterProd(this)">Bestselling Series</div>
-          <div class="cat-tab" onclick="filterProd(this)">Special Collection</div>
-          <div class="cat-tab" onclick="filterProd(this)">Classic</div>
+          <div class="cat-tab active" onclick="filterProd(this, 'Bestselling Series')">Bestselling Series</div>
+          <div class="cat-tab" onclick="filterProd(this, 'Special Collection')">Special Collection</div>
+          <div class="cat-tab" onclick="filterProd(this, 'Classic')">Classic</div>
         </div>
         <div id="productList"></div>
       </section>
@@ -468,14 +421,48 @@
 
       <!-- DEPOSIT (NO BG) -->
       <section id="page-deposit" class="page">
-        <div style="background:#fff; padding:16px; border-radius:16px; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+        <div class="dep-wrapper">
           <button class="btn btn-dark btn-sm" style="margin-bottom:12px;" onclick="switchPage('me')">← ফিরে যান</button>
-          <h3 style="color:var(--primary-dark); margin-bottom:10px;">ডিপোজিট / রিচার্জ</h3>
-          <label>পেমেন্ট মেথড</label>
-          <select id="depMethod"><option value="Nagad">নগদ (Nagad)</option><option value="bKash">বিকাশ (bKash)</option></select>
-          <label>টাকার পরিমাণ (৳)</label><input type="number" id="depAmount" placeholder="যেমন: 2900" />
-          <label>ট্রানজেকশন আইডি (TrxID)</label><input type="text" id="depTrx" placeholder="TrxID লিখুন" />
-          <button class="btn" onclick="submitDeposit()">রিচার্জ রিকোয়েস্ট পাঠান</button>
+
+          <div class="dep-card">
+            <label>ডিপোজিটের পরিমাণ (BDT)</label>
+            <input type="number" id="depAmount" value="1900" min="100" oninput="syncDepositUI()" />
+            <div class="dep-presets">
+              <button type="button" onclick="setDepAmount(1900)">৳1900</button>
+              <button type="button" onclick="setDepAmount(2900)">৳2900</button>
+              <button type="button" onclick="setDepAmount(6800)">৳6800</button>
+              <button type="button" onclick="setDepAmount(14200)">৳14200</button>
+            </div>
+          </div>
+
+          <div class="dep-tabs">
+            <button type="button" id="tab-bkash" class="dep-tab active" onclick="selectDepMethod('bKash')">
+              <span class="badge-bkash">bKash</span> bKash
+            </button>
+            <button type="button" id="tab-nagad" class="dep-tab" onclick="selectDepMethod('Nagad')">
+              <span class="badge-nagad">নগদ</span> Nagad
+            </button>
+          </div>
+
+          <div class="dep-card">
+            <div class="dep-steps">
+              <div class="dep-step"><span>• আপনার <strong id="instApp">bKash</strong> অ্যাপে যান</span></div>
+              <div class="dep-step"><span>• বেছে নিন: <strong class="blue-text">Send Money</strong></span></div>
+              <div class="dep-step">
+                <span>• নম্বর লিখুন: <strong id="instNumber">01349515180</strong></span>
+                <button type="button" class="copy-pill" onclick="copyText(document.getElementById('instNumber').textContent)">কপি</button>
+              </div>
+              <div class="dep-step">
+                <span>• পরিমাণ লিখুন: <strong class="blue-text"><span id="instAmount">1900</span> BDT</strong></span>
+                <button type="button" class="copy-pill" onclick="copyText(document.getElementById('instAmount').textContent)">কপি</button>
+              </div>
+              <div class="dep-step"><span>• এবার আপনার <strong id="instPinApp">bKash</strong> পিন দিয়ে নিশ্চিত করুন</span></div>
+            </div>
+
+            <label class="trx-label">ট্রানজেকশন আইডি দিন <span>*</span></label>
+            <input type="text" id="depTrx" class="trx-input" placeholder="যেমন: 8N7O02M4RB" />
+            <button type="button" class="submit-blue-btn" onclick="submitDeposit()">জমা দিন</button>
+          </div>
         </div>
       </section>
 
@@ -506,13 +493,14 @@
   <div id="adminPanel">
     <div class="admin-layout">
       <aside class="admin-sidebar">
-        <div class="admin-side-btn active" onclick="showAdminTab('dash', this)"><i class="fa-solid fa-house"></i></div>
-        <div class="admin-side-btn" onclick="showAdminTab('users', this)"><i class="fa-solid fa-users"></i></div>
-        <div class="admin-side-btn" onclick="showAdminTab('recharge', this)"><i class="fa-solid fa-bolt"></i></div>
-        <div class="admin-side-btn" onclick="showAdminTab('withdraw', this)"><i class="fa-solid fa-credit-card"></i></div>
-        <div class="admin-side-btn" onclick="showAdminTab('edituser', this)"><i class="fa-solid fa-user-pen"></i></div>
-        <div class="admin-side-btn" onclick="showAdminTab('news', this)"><i class="fa-solid fa-bullhorn"></i></div>
-        <div class="admin-side-btn" onclick="showAdminTab('gift', this)"><i class="fa-solid fa-gift"></i></div>
+        <div class="admin-side-btn active" onclick="showAdminTab('dash', this)" title="Dashboard"><i class="fa-solid fa-house"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('users', this)" title="All Users"><i class="fa-solid fa-users"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('recharge', this)" title="Recharge Requests"><i class="fa-solid fa-bolt"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('withdraw', this)" title="Withdraw Requests"><i class="fa-solid fa-credit-card"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('edituser', this)" title="Edit User"><i class="fa-solid fa-user-pen"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('products', this)" title="Add/Edit Product"><i class="fa-solid fa-box-open"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('news', this)" title="Announcements"><i class="fa-solid fa-bullhorn"></i></div>
+        <div class="admin-side-btn" onclick="showAdminTab('gift', this)" title="Gift Codes"><i class="fa-solid fa-gift"></i></div>
         <div class="admin-side-btn" onclick="logout()" style="margin-top:auto; background:#dc2626; color:#fff;"><i class="fa-solid fa-right-from-bracket"></i></div>
       </aside>
 
@@ -552,6 +540,30 @@
           </div>
         </div>
 
+        <div id="atab-products" class="atab" style="display:none;">
+          <h3 style="margin-bottom:10px;">Add / Edit Product</h3>
+          <div style="background:#fff; padding:14px; border-radius:12px; margin-bottom:12px;">
+            <input type="hidden" id="prodEditId" />
+            <label>প্রোডাক্টের নাম</label><input type="text" id="prodName" placeholder="যেমন: Tools-2900" />
+            <label>ক্যাটাগরি</label>
+            <select id="prodCategory">
+              <option value="Bestselling Series">Bestselling Series</option>
+              <option value="Special Collection">Special Collection</option>
+              <option value="Classic">Classic</option>
+            </select>
+            <label>দাম (৳)</label><input type="number" id="prodPrice" placeholder="2900" />
+            <label>মেয়াদ (দিন)</label><input type="number" id="prodDays" placeholder="46" />
+            <label>দৈনিক আয় (৳)</label><input type="number" step="0.1" id="prodDaily" placeholder="197.2" />
+            <label>মোট আয় (৳)</label><input type="number" step="0.1" id="prodTotal" placeholder="9071.2" />
+            <label>কেনার লিমিট</label><input type="number" id="prodLimit" placeholder="3" />
+            <div style="display:flex; gap:8px;">
+              <button class="btn" onclick="saveProduct()">প্রোডাক্ট সেভ / আপডেট করুন</button>
+              <button class="btn btn-dark btn-sm" type="button" onclick="resetProductForm()">Clear</button>
+            </div>
+          </div>
+          <div id="adminProductList"></div>
+        </div>
+
         <div id="atab-news" class="atab" style="display:none;">
           <h3 style="margin-bottom:10px;">Announcement (News এ দেখাবে)</h3>
           <div style="background:#fff; padding:14px; border-radius:12px; margin-bottom:12px;">
@@ -578,41 +590,40 @@
   </div>
 
   <script>
-    // ====== FIREBASE & ADMIN CONFIG ======
     const DB_URL = "https://mercedes-benz-c8cc9-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const ADMIN_EMAIL = "admin@gmail.com";
-    const ADMIN_PASS = "admin1234";
+    const ADMIN_EMAIL = "mrajuan203@gmail.com";
+    const ADMIN_PASS = "Robiul11554";
+
+    const DEPOSIT_NUMBERS = {
+      bKash: "01349515180",
+      Nagad: "01324810029"
+    };
+    let selectedDepMethod = "bKash";
+
+    const DEFAULT_PRODUCTS = {
+      P1: { id: 'P1', name: 'Tools-2900', category: 'Bestselling Series', price: 2900, days: 46, daily: 197.2, total: 9071.2, limit: 3 },
+      P2: { id: 'P2', name: 'Tools-6800', category: 'Bestselling Series', price: 6800, days: 48, daily: 489.6, total: 23500.8, limit: 3 },
+      P3: { id: 'P3', name: 'Tools-14200', category: 'Special Collection', price: 14200, days: 50, daily: 1050.8, total: 52540, limit: 3 },
+      P4: { id: 'P4', name: 'Tools-26500', category: 'Classic', price: 26500, days: 52, daily: 2014, total: 104728, limit: 3 }
+    };
 
     async function dbGet(path) {
-      try {
-        const res = await fetch(`${DB_URL}/${path}.json`);
-        return await res.json();
-      } catch (e) { return null; }
+      try { const res = await fetch(`${DB_URL}/${path}.json`); return await res.json(); } catch (e) { return null; }
     }
     async function dbSet(path, data) {
-      return await fetch(`${DB_URL}/${path}.json`, {
-        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
-      });
+      return await fetch(`${DB_URL}/${path}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
     }
     async function dbUpdate(path, data) {
-      return await fetch(`${DB_URL}/${path}.json`, {
-        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
-      });
+      return await fetch(`${DB_URL}/${path}.json`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    }
+    async function dbDelete(path) {
+      return await fetch(`${DB_URL}/${path}.json`, { method: "DELETE" });
     }
 
-    let users = {};
-    let recharges = {};
-    let withdraws = {};
-    let announcements = {};
-    let giftCodes = {};
+    let users = {}, recharges = {}, withdraws = {}, announcements = {}, giftCodes = {};
+    let products = { ...DEFAULT_PRODUCTS };
+    let activeProductCategory = 'Bestselling Series';
     let currentUser = null;
-
-    const products = [
-      { name: 'Tools-2900', price: 2900, days: 46, daily: 197.2, total: 9071.2, limit: 3 },
-      { name: 'Tools-6800', price: 6800, days: 48, daily: 489.6, total: 23500.8, limit: 3 },
-      { name: 'Tools-14200', price: 14200, days: 50, daily: 1050.8, total: 52540, limit: 3 },
-      { name: 'Tools-26500', price: 26500, days: 52, daily: 2014, total: 104728, limit: 3 }
-    ];
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -627,8 +638,11 @@
       document.getElementById('signupBox').style.display = mode === 'signup' ? 'block' : 'none';
       document.getElementById('loginBox').style.display = mode === 'login' ? 'block' : 'none';
     }
+    function copyText(text) {
+      navigator.clipboard?.writeText(text);
+      showToast('কপি হয়েছে: ' + text);
+    }
 
-    // URL থেকে রেফারেল কোড অটো-ফিল
     const urlRef = new URLSearchParams(location.search).get('ref');
     if (urlRef) document.getElementById('suRef').value = urlRef;
 
@@ -638,9 +652,10 @@
       withdraws = (await dbGet('withdraws')) || {};
       announcements = (await dbGet('announcements')) || {};
       giftCodes = (await dbGet('giftCodes')) || {};
+      const dbProds = await dbGet('products');
+      products = dbProds && Object.keys(dbProds).length ? dbProds : { ...DEFAULT_PRODUCTS };
     }
 
-    // ====== SIGN UP (৳100 BONUS) ======
     async function handleSignup() {
       const name = document.getElementById('suName').value.trim();
       const phone = document.getElementById('suPhone').value.trim();
@@ -652,19 +667,15 @@
       if (pass !== pass2) return showToast('পাসওয়ার্ড মেলেনি!');
 
       await loadAllData();
-      const exists = Object.values(users).find(u => u.phone === phone);
-      if (exists) return showToast('এই নম্বর দিয়ে আগেই একাউন্ট খোলা হয়েছে!');
+      if (Object.values(users).find(u => u.phone === phone)) return showToast('এই নম্বর দিয়ে আগেই একাউন্ট খোলা হয়েছে!');
 
       const uid = String(Math.floor(100000 + Math.random() * 900000));
       const refCode = 'MB' + uid.slice(-4);
       const newUser = {
         uid, name, phone, pass, refCode,
         referredBy: referredBy || null,
-        rechargeWallet: 0,
-        balance: 100,       // সাইন আপ বোনাস ৳100
-        totalEarnings: 100,
-        teamIncome: 0, today: 0, yesterday: 0,
-        frozen: false, products: []
+        rechargeWallet: 0, balance: 100, totalEarnings: 100,
+        teamIncome: 0, today: 0, yesterday: 0, frozen: false, products: []
       };
 
       await dbSet(`users/${uid}`, newUser);
@@ -674,19 +685,17 @@
       enterUserApp();
     }
 
-    // ====== LOGIN (USER OR ADMIN) ======
     async function handleLogin() {
       const userKey = document.getElementById('liUser').value.trim();
       const pass = document.getElementById('liPass').value;
-
       if (!userKey || !pass) return showToast('তথ্য দিন');
 
-      // অ্যাডমিন জিমেইল ও পাসওয়ার্ড চেক
-      if (userKey.toLowerCase() === ADMIN_EMAIL && pass === ADMIN_PASS) {
+      if (userKey.toLowerCase() === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
         await loadAllData();
         document.getElementById('authScreen').style.display = 'none';
         document.getElementById('mainApp').style.display = 'none';
         document.getElementById('adminPanel').style.display = 'block';
+        document.body.classList.add('no-bg', 'auth-mode');
         renderAdmin();
         showToast('অ্যাডমিন প্যানেলে স্বাগতম!');
         return;
@@ -696,7 +705,6 @@
       const u = Object.values(users).find(x => x.phone === userKey && x.pass === pass);
       if (!u) return showToast('নম্বর বা পাসওয়ার্ড ভুল!');
       if (u.frozen) return showToast('আপনার একাউন্টটি ফ্রিজ করা হয়েছে!');
-
       currentUser = u;
       enterUserApp();
     }
@@ -705,7 +713,8 @@
       document.getElementById('authScreen').style.display = 'none';
       document.getElementById('adminPanel').style.display = 'none';
       document.getElementById('mainApp').style.display = 'block';
-      document.body.classList.remove('no-bg');
+      document.body.classList.remove('no-bg', 'auth-mode');
+      syncDepositUI();
       renderAll();
     }
 
@@ -714,7 +723,7 @@
       document.getElementById('mainApp').style.display = 'none';
       document.getElementById('adminPanel').style.display = 'none';
       document.getElementById('authScreen').style.display = 'flex';
-      document.body.classList.add('no-bg');
+      document.body.classList.add('no-bg', 'auth-mode');
     }
 
     function switchPage(page) {
@@ -732,18 +741,24 @@
       document.getElementById('salaryContent').style.display = tab === 'salary' ? 'block' : 'none';
       document.getElementById('ruleContent').style.display = tab === 'rule' ? 'block' : 'none';
     }
-    function filterProd(el) {
+
+    function filterProd(el, category) {
       document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
       el.classList.add('active');
+      activeProductCategory = category;
+      renderProducts();
     }
 
     function renderProducts() {
-      document.getElementById('productList').innerHTML = products.map(p => `
+      const list = Object.values(products).filter(p => !activeProductCategory || p.category === activeProductCategory);
+      const target = list.length ? list : Object.values(products);
+      document.getElementById('productList').innerHTML = target.map(p => `
         <div class="prod-card">
           <div class="prod-top">
             <div class="prod-img"><i class="fa-solid fa-car"></i></div>
             <div class="prod-info">
               <div class="prod-head"><span class="prod-title">${p.name}</span><span class="price-badge">Price: ৳${p.price}</span></div>
+              <div class="prod-row"><span>Category</span><strong>${p.category || 'Bestselling Series'}</strong></div>
               <div class="prod-row"><span>Validity period</span><strong>${p.days} days</strong></div>
               <div class="prod-row"><span>Every 1 days</span><strong>৳${p.daily}</strong></div>
               <div class="prod-row"><span>Total earnings</span><strong>৳${p.total}</strong></div>
@@ -809,18 +824,34 @@
       document.getElementById('myProdCount').textContent = (currentUser.products || []).length;
     }
 
+    function selectDepMethod(method) {
+      selectedDepMethod = method;
+      document.getElementById('tab-bkash').classList.toggle('active', method === 'bKash');
+      document.getElementById('tab-nagad').classList.toggle('active', method === 'Nagad');
+      syncDepositUI();
+    }
+    function setDepAmount(val) {
+      document.getElementById('depAmount').value = val;
+      syncDepositUI();
+    }
+    function syncDepositUI() {
+      const amt = Number(document.getElementById('depAmount').value) || 0;
+      document.getElementById('instApp').textContent = selectedDepMethod;
+      document.getElementById('instPinApp').textContent = selectedDepMethod;
+      document.getElementById('instNumber').textContent = DEPOSIT_NUMBERS[selectedDepMethod];
+      document.getElementById('instAmount').textContent = amt;
+    }
+
     async function submitDeposit() {
       const amount = Number(document.getElementById('depAmount').value);
       const trx = document.getElementById('depTrx').value.trim();
-      const method = document.getElementById('depMethod').value;
-      if (!amount || !trx) return showToast('সব তথ্য সঠিকভাবে দিন');
+      if (!amount || !trx) return showToast('পরিমাণ এবং ট্রানজেকশন আইডি দিন');
       const id = 'R' + Date.now();
-      const obj = { id, uid: currentUser.uid, phone: currentUser.phone, method, amount, trx, status: 'Pending' };
+      const obj = { id, uid: currentUser.uid, phone: currentUser.phone, method: selectedDepMethod, agentNumber: DEPOSIT_NUMBERS[selectedDepMethod], amount, trx, status: 'Pending' };
       await dbSet(`recharges/${id}`, obj);
       recharges[id] = obj;
-      document.getElementById('depAmount').value = '';
       document.getElementById('depTrx').value = '';
-      showToast('রিচার্জ রিকোয়েস্ট পাঠানো হয়েছে!');
+      showToast(`${selectedDepMethod} রিচার্জ রিকোয়েস্ট জমা হয়েছে!`);
       switchPage('me');
     }
 
@@ -862,7 +893,7 @@
       alert(myWd.map(w => `${w.method} ${w.number} - ৳${w.amount} (${w.status})`).join('\n'));
     }
 
-    /* ADMIN FUNCTIONS */
+    /* ADMIN */
     function showAdminTab(tab, el) {
       document.querySelectorAll('.atab').forEach(t => t.style.display = 'none');
       document.getElementById('atab-' + tab).style.display = 'block';
@@ -886,8 +917,8 @@
       document.getElementById('allUsersTable').innerHTML = `<table><tr><th>UID</th><th>Phone</th><th>Balance</th><th>Status</th></tr>
         ${uArr.map(u => `<tr><td>${u.uid}</td><td>${u.phone}</td><td>৳${u.balance}</td><td>${u.frozen ? '<span class="badge badge-no">Frozen</span>' : '<span class="badge badge-ok">Active</span>'}</td></tr>`).join('')}</table>`;
 
-      const rHtml = `<table><tr><th>User</th><th>Amount</th><th>TrxID</th><th>Action</th></tr>
-        ${rArr.map(r => `<tr><td>${r.phone}</td><td>৳${r.amount}</td><td>${r.trx}</td>
+      const rHtml = `<table><tr><th>User</th><th>Method</th><th>Amount</th><th>TrxID</th><th>Action</th></tr>
+        ${rArr.map(r => `<tr><td>${r.phone}</td><td>${r.method || '-'}</td><td>৳${r.amount}</td><td>${r.trx}</td>
           <td>${r.status === 'Pending'
             ? `<button class="btn btn-sm" onclick="approveRecharge('${r.id}')">Approve</button> <button class="btn btn-danger btn-sm" onclick="rejectRecharge('${r.id}')">Reject</button>`
             : `<span class="badge ${r.status === 'Approved' ? 'badge-ok' : 'badge-no'}">${r.status}</span>`}</td></tr>`).join('')}</table>`;
@@ -899,6 +930,8 @@
           <td>${w.status === 'Pending'
             ? `<button class="btn btn-sm" onclick="approveWithdraw('${w.id}')">Approve</button> <button class="btn btn-danger btn-sm" onclick="rejectWithdraw('${w.id}')">Reject</button>`
             : `<span class="badge ${w.status === 'Approved' ? 'badge-ok' : 'badge-no'}">${w.status}</span>`}</td></tr>`).join('')}</table>`;
+
+      renderAdminProducts();
 
       document.getElementById('adminNewsList').innerHTML = aArr.map(a => `
         <div style="background:#fff; padding:10px; border-radius:10px; margin-bottom:8px;">
@@ -981,6 +1014,65 @@
       Object.assign(users[uid], updates);
       showToast('ইউজারের তথ্য আপডেট হয়েছে!');
       renderAdmin();
+    }
+
+    function resetProductForm() {
+      ['prodEditId','prodName','prodPrice','prodDays','prodDaily','prodTotal','prodLimit'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('prodCategory').value = 'Bestselling Series';
+    }
+    async function saveProduct() {
+      const editId = document.getElementById('prodEditId').value;
+      const id = editId || ('P' + Date.now());
+      const obj = {
+        id,
+        name: document.getElementById('prodName').value.trim(),
+        category: document.getElementById('prodCategory').value,
+        price: Number(document.getElementById('prodPrice').value),
+        days: Number(document.getElementById('prodDays').value),
+        daily: Number(document.getElementById('prodDaily').value),
+        total: Number(document.getElementById('prodTotal').value),
+        limit: Number(document.getElementById('prodLimit').value)
+      };
+      if (!obj.name || !obj.price || !obj.days || !obj.daily) return showToast('প্রোডাক্টের প্রয়োজনীয় তথ্য দিন');
+      await dbSet(`products/${id}`, obj);
+      products[id] = obj;
+      resetProductForm();
+      showToast(editId ? 'প্রোডাক্ট আপডেট হয়েছে!' : 'নতুন প্রোডাক্ট যোগ হয়েছে!');
+      renderAdminProducts();
+      renderProducts();
+    }
+    function editProduct(id) {
+      const p = products[id]; if (!p) return;
+      document.getElementById('prodEditId').value = p.id;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodCategory').value = p.category || 'Bestselling Series';
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodDays').value = p.days;
+      document.getElementById('prodDaily').value = p.daily;
+      document.getElementById('prodTotal').value = p.total;
+      document.getElementById('prodLimit').value = p.limit;
+    }
+    async function deleteProduct(id) {
+      if (!confirm('এই প্রোডাক্টটি ডিলিট করতে চান?')) return;
+      await dbDelete(`products/${id}`);
+      delete products[id];
+      showToast('প্রোডাক্ট ডিলিট হয়েছে!');
+      renderAdminProducts();
+      renderProducts();
+    }
+    function renderAdminProducts() {
+      const arr = Object.values(products);
+      document.getElementById('adminProductList').innerHTML = arr.length ? arr.map(p => `
+        <div style="background:#fff; padding:12px; border-radius:10px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <strong>${p.name}</strong> <span class="badge badge-ok">${p.category || 'Series'}</span>
+            <div style="font-size:0.78rem; color:#475569; margin-top:3px;">দাম: ৳${p.price} • মেয়াদ: ${p.days} দিন • দৈনিক: ৳${p.daily} • লিমিট: ${p.limit}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button class="btn btn-sm" onclick="editProduct('${p.id}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Delete</button>
+          </div>
+        </div>`).join('') : '<div style="background:#fff; padding:12px; border-radius:10px;">কোনো প্রোডাক্ট নেই</div>';
     }
 
     async function saveAnnouncement() {
