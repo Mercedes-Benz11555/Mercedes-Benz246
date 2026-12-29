@@ -17,14 +17,16 @@
       --danger: #dc2626;
       --bg-image: url('assets/bg-car.jpg');
       --auth-banner-image: url('assets/auth-car.jpg');
+      --hero-banner-image: url('assets/hero-car.jpg');
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 
+    /* ওয়েবসাইটের ব্যাকগ্রাউন্ড গাড়ির ছবি একদম ক্লিয়ার */
     body {
       min-height: 100vh;
       background-color: #f0fdf4;
-      background-image: linear-gradient(rgba(255,255,255,0.45), rgba(255,255,255,0.65)), var(--bg-image);
+      background-image: var(--bg-image);
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -53,17 +55,23 @@
       text-align: center;
     }
     .loader-logo {
-      width: 78px;
-      height: 78px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
-      border: 3px solid rgba(255,255,255,0.85);
+      border: 3px solid rgba(255,255,255,0.9);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
       margin-bottom: 16px;
       background: rgba(255,255,255,0.12);
-      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      overflow: hidden;
+    }
+    .loader-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .loader-title { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.6px; margin-bottom: 4px; }
     .loader-sub { font-size: 0.85rem; opacity: 0.9; margin-bottom: 22px; }
@@ -86,6 +94,17 @@
     }
     .loader-percent { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; }
 
+    /* LOGO IN TOPBAR */
+    .brand-logo-img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255,255,255,0.85);
+      background: #fff;
+      display: block;
+    }
+
     /* AUTH SCREEN */
     #authScreen {
       min-height: 100vh;
@@ -105,17 +124,25 @@
     }
     .auth-brand { font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
     .lang-pill { background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; }
+
+    /* সাইন আপ / লগইনের ব্যানার ছবি একদম ক্লিয়ার */
     .auth-hero {
-      margin: 14px; border-radius: 16px;
-      background: linear-gradient(rgba(9,82,45,0.62), rgba(9,82,45,0.45)), var(--auth-banner-image) center/cover no-repeat;
-      color: #fff; padding: 24px 16px;
-      min-height: 120px;
+      margin: 14px;
+      border-radius: 16px;
+      background-image: var(--auth-banner-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #fff;
+      padding: 24px 16px;
+      min-height: 132px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
-    .auth-hero h2 { font-size: 1.35rem; margin-bottom: 4px; text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
-    .auth-hero p { font-size: 0.8rem; opacity: 0.95; text-shadow: 0 1px 6px rgba(0,0,0,0.35); }
+    .auth-hero h2 { font-size: 1.35rem; margin-bottom: 4px; text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
+    .auth-hero p { font-size: 0.82rem; font-weight: 600; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
+
     .bonus-banner {
       margin: 0 14px 14px; background: linear-gradient(135deg, #e6f5ed, #dcfce7);
       border: 1px solid #86efac; border-radius: 14px; padding: 12px 16px;
@@ -163,10 +190,19 @@
     .page { display: none; }
     .page.active { display: block; }
 
+    /* Home Hero Banner ছবি সহ */
     .hero-banner {
-      background: linear-gradient(135deg, #09522d, #16a34a); color: #fff;
-      border-radius: 16px; padding: 18px 16px; margin-bottom: 12px; text-align: center;
+      background: linear-gradient(rgba(9,82,45,0.45), rgba(9,82,45,0.55)), var(--hero-banner-image) center/cover no-repeat;
+      color: #fff;
+      border-radius: 16px;
+      padding: 26px 16px;
+      margin-bottom: 12px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
     }
+    .hero-banner h2 { text-shadow: 0 2px 8px rgba(0,0,0,0.75); }
+    .hero-banner p { text-shadow: 0 1px 6px rgba(0,0,0,0.8); font-size: 0.88rem; margin-top: 4px; }
+
     .quick-bar {
       background: #0f172a; color: #fff; border-radius: 14px; padding: 12px 8px;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; text-align: center;
@@ -199,6 +235,41 @@
     .prod-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .price-badge { background: var(--primary); color: #fff; padding: 3px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; }
     .prod-row { display: flex; justify-content: space-between; color: #334155; margin-bottom: 2px; }
+
+    /* MY PRODUCTS PAGE */
+    .mp-header {
+      display: flex; align-items: center; justify-content: space-between;
+      color: #fff; margin-bottom: 12px; text-shadow: 0 2px 6px rgba(0,0,0,0.65);
+    }
+    .mp-back { background: rgba(0,0,0,0.45); color: #fff; border: none; padding: 6px 12px; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
+    .mp-summary {
+      background: rgba(9, 82, 45, 0.78); backdrop-filter: blur(8px);
+      color: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px;
+      font-size: 0.92rem; line-height: 1.8;
+    }
+    .mp-summary-row { display: flex; justify-content: space-between; font-weight: 700; }
+    .mp-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .mp-tab {
+      background: #fff; color: #334155; border: none; border-radius: 24px;
+      padding: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .mp-tab.active { background: #4d9a2a; color: #fff; }
+    .mp-card {
+      background: #fff; border-radius: 16px; padding: 12px; margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    .mp-card-top { display: flex; gap: 12px; }
+    .mp-thumb { width: 102px; height: 102px; border-radius: 12px; overflow: hidden; flex-shrink: 0; background: #e2e8f0; }
+    .mp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mp-stats { flex: 1; font-size: 0.82rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .mp-stat-row { display: flex; justify-content: space-between; color: #334155; margin-bottom: 3px; }
+    .mp-stat-row strong { color: #0f172a; }
+    .mp-claim-btn {
+      width: 100%; margin-top: 8px; padding: 10px; border: none; border-radius: 24px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer; background: #16a34a; color: #fff;
+    }
+    .mp-claim-btn:disabled { background: #9ca3af; cursor: not-allowed; }
+    .mp-empty { text-align: center; color: #fff; font-weight: 700; padding: 24px; text-shadow: 0 2px 6px rgba(0,0,0,0.75); }
 
     .btn { width: 100%; padding: 11px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
     .btn:hover { background: var(--primary-dark); }
@@ -290,9 +361,11 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- 1% - 100% LOADING SCREEN -->
+  <!-- 1% - 100% LOADING SCREEN (বড় কাস্টম লোগো সহ) -->
   <div id="loaderScreen">
-    <div class="loader-logo"><i class="fa-solid fa-car-side"></i></div>
+    <div class="loader-logo">
+      <img src="assets/logo.png" alt="Mercedes-Benz Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\\'fa-solid fa-car-side\\' style=\\'font-size:2.6rem;\\'></i>';" />
+    </div>
     <div class="loader-title">MERCEDES-BENZ</div>
     <div class="loader-sub">লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
     <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
@@ -303,7 +376,10 @@
   <div id="authScreen">
     <div class="auth-card">
       <div class="auth-top">
-        <div class="auth-brand"><i class="fa-solid fa-car-side"></i> MERCEDES-BENZ</div>
+        <div class="auth-brand">
+          <img class="brand-logo-img" src="assets/logo.png" alt="Logo" onerror="this.style.display='none';" />
+          MERCEDES-BENZ
+        </div>
         <div class="lang-pill"><i class="fa-solid fa-globe"></i> বাংলা</div>
       </div>
 
@@ -367,7 +443,10 @@
   <!-- MAIN USER APP -->
   <div id="mainApp">
     <header class="topbar">
-      <div class="brand"><i class="fa-solid fa-car-side"></i> Mercedes-Benz</div>
+      <div class="brand">
+        <img class="brand-logo-img" src="assets/logo.png" alt="Logo" onerror="this.style.display='none';" />
+        Mercedes-Benz
+      </div>
       <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> লগআউট</button>
     </header>
 
@@ -423,6 +502,27 @@
           <div class="cat-tab" onclick="filterProd(this, 'Classic')">Classic</div>
         </div>
         <div id="productList"></div>
+      </section>
+
+      <!-- MY PRODUCTS (24-HOUR CLAIM) -->
+      <section id="page-myproducts" class="page">
+        <div class="mp-header">
+          <button class="mp-back" onclick="switchPage('me')">← Back</button>
+          <h3>My products</h3>
+          <span style="width:62px;"></span>
+        </div>
+
+        <div class="mp-summary">
+          <div class="mp-summary-row"><span>Income today</span><span id="mpToday">৳0</span></div>
+          <div class="mp-summary-row"><span>Total earnings</span><span id="mpTotal">৳0</span></div>
+        </div>
+
+        <div class="mp-tabs">
+          <button type="button" id="mpTabUnexpired" class="mp-tab active" onclick="setMyProdTab('unexpired')">Unexpired product</button>
+          <button type="button" id="mpTabExpired" class="mp-tab" onclick="setMyProdTab('expired')">Expired product</button>
+        </div>
+
+        <div id="myProductsList"></div>
       </section>
 
       <!-- MY TEAMS -->
@@ -481,7 +581,7 @@
         </div>
 
         <div class="menu-list">
-          <div class="menu-item" onclick="showToast('সক্রিয় প্রোডাক্ট: ' + (currentUser.products?.length || 0))"><span><i class="fa-solid fa-box"></i> My products</span><span id="myProdCount">0</span></div>
+          <div class="menu-item" onclick="switchPage('myproducts')"><span><i class="fa-solid fa-box"></i> My products</span><span id="myProdCount">0</span></div>
           <div class="menu-item" onclick="openWithdrawHistory()"><span><i class="fa-solid fa-clock-rotate-left"></i> Withdraw history</span><i class="fa-solid fa-chevron-right"></i></div>
           <div class="menu-item" onclick="openGiftModal()"><span><i class="fa-solid fa-gift"></i> Redeem bonus</span><i class="fa-solid fa-chevron-right"></i></div>
           <div class="menu-item" onclick="switchPage('teams')"><span><i class="fa-solid fa-qrcode"></i> Invitation & QR</span><i class="fa-solid fa-chevron-right"></i></div>
@@ -662,6 +762,7 @@
     const DB_URL = "https://mercedes-benz-c8cc9-default-rtdb.asia-southeast1.firebasedatabase.app";
     const ADMIN_EMAIL = "mrajuan203@gmail.com";
     const ADMIN_PASS = "Robiul11554";
+    const CLAIM_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
     const DEPOSIT_NUMBERS = {
       bKash: "01890773299",
@@ -669,7 +770,6 @@
     };
     let selectedDepMethod = "bKash";
 
-    // ৩ ক্যাটাগরির প্রোডাক্টের আলাদা ৩টি ছবি
     const CATEGORY_IMAGES = {
       "Bestselling Series": "assets/prod-bestselling.jpg",
       "Special Collection": "assets/prod-special.jpg",
@@ -718,7 +818,9 @@
     let users = {}, recharges = {}, withdraws = {}, announcements = {}, giftCodes = {};
     let products = { ...DEFAULT_PRODUCTS };
     let activeProductCategory = 'Bestselling Series';
+    let myProdTab = 'unexpired';
     let currentUser = null;
+    let countdownInterval = null;
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -810,11 +912,13 @@
       document.getElementById('mainApp').style.display = 'block';
       document.body.classList.remove('no-bg', 'auth-mode');
       syncDepositUI();
+      startMyProductTimer();
       renderAll();
     }
 
     function logout() {
       currentUser = null;
+      if (countdownInterval) clearInterval(countdownInterval);
       document.getElementById('mainApp').style.display = 'none';
       document.getElementById('adminPanel').style.display = 'none';
       document.getElementById('authScreen').style.display = 'flex';
@@ -865,18 +969,147 @@
               <div class="prod-row"><span>Purchase limit</span><strong>${p.limit}</strong></div>
             </div>
           </div>
-          <button class="btn" onclick="joinProduct('${p.name}', ${p.price})">Join now</button>
+          <button class="btn" onclick="joinProduct('${p.id}')">Join now</button>
         </div>`;
       }).join('');
     }
 
-    async function joinProduct(name, price) {
-      if (currentUser.balance < price) return showToast('পর্যাপ্ত ব্যালেন্স নেই! রিচার্জ করুন।');
-      currentUser.balance -= price;
-      currentUser.products = currentUser.products || [];
-      currentUser.products.push(name);
+    async function joinProduct(prodId) {
+      const p = products[prodId];
+      if (!p) return showToast('প্রোডাক্ট পাওয়া যায়নি');
+      if (currentUser.balance < p.price) return showToast('পর্যাপ্ত ব্যালেন্স নেই! রিচার্জ করুন।');
+
+      currentUser.balance = Number((currentUser.balance - p.price).toFixed(2));
+      currentUser.products = Array.isArray(currentUser.products) ? currentUser.products : [];
+      const orderObj = {
+        orderId: 'ORD' + Date.now(),
+        prodId: p.id,
+        name: p.name,
+        category: p.category || 'Bestselling Series',
+        price: Number(p.price),
+        daily: Number(p.daily),
+        days: Number(p.days),
+        total: Number(p.total),
+        claimedDays: 0,
+        received: 0,
+        lastClaimAt: Date.now()
+      };
+      currentUser.products.push(orderObj);
       await dbUpdate(`users/${currentUser.uid}`, { balance: currentUser.balance, products: currentUser.products });
-      showToast(name + ' সফলভাবে চালু হয়েছে!');
+      showToast(p.name + ' সফলভাবে চালু হয়েছে! My products-এ দেখুন।');
+      renderAll();
+    }
+
+    /* MY PRODUCTS (24-HOUR CLAIM LOGIC) */
+    function setMyProdTab(tab) {
+      myProdTab = tab;
+      document.getElementById('mpTabUnexpired').classList.toggle('active', tab === 'unexpired');
+      document.getElementById('mpTabExpired').classList.toggle('active', tab === 'expired');
+      renderMyProducts();
+    }
+
+    function formatCountdown(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function startMyProductTimer() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      countdownInterval = setInterval(() => {
+        if (document.getElementById('page-myproducts').classList.contains('active')) {
+          renderMyProducts();
+        }
+      }, 1000);
+    }
+
+    function renderMyProducts() {
+      if (!currentUser) return;
+      document.getElementById('mpToday').textContent = '৳' + (currentUser.today || 0);
+      document.getElementById('mpTotal').textContent = '৳' + (currentUser.totalEarnings || 0);
+
+      const raw = Array.isArray(currentUser.products) ? currentUser.products : [];
+      const normalized = raw.map((item, idx) => {
+        if (typeof item === 'string') {
+          const matched = Object.values(products).find(x => x.name === item) || Object.values(DEFAULT_PRODUCTS)[0];
+          return {
+            _idx: idx, orderId: 'LEG' + idx, name: item,
+            category: matched.category || 'Bestselling Series',
+            price: matched.price, daily: matched.daily, days: matched.days, total: matched.total,
+            claimedDays: 0, received: 0, lastClaimAt: Date.now()
+          };
+        }
+        return { ...item, _idx: idx };
+      });
+
+      const filtered = normalized.filter(p => {
+        const isExpired = (p.claimedDays || 0) >= (p.days || 1);
+        return myProdTab === 'expired' ? isExpired : !isExpired;
+      });
+
+      const container = document.getElementById('myProductsList');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="mp-empty">No more</div>`;
+        return;
+      }
+
+      const now = Date.now();
+      container.innerHTML = filtered.map(p => {
+        const imgSrc = CATEGORY_IMAGES[p.category] || CATEGORY_IMAGES['Bestselling Series'];
+        const remainingMs = (p.lastClaimAt + CLAIM_INTERVAL_MS) - now;
+        const canClaim = remainingMs <= 0 && (p.claimedDays || 0) < (p.days || 1);
+        const btnLabel = (p.claimedDays || 0) >= (p.days || 1)
+          ? 'Expired'
+          : (canClaim ? `Receive ৳${p.daily}` : `${formatCountdown(remainingMs)} Receive`);
+
+        return `
+        <div class="mp-card">
+          <div class="mp-card-top">
+            <div class="mp-thumb">
+              <img src="${imgSrc}" alt="${p.name}" onerror="this.style.display='none';" />
+            </div>
+            <div class="mp-stats">
+              <div>
+                <div class="mp-stat-row"><span>Price</span><strong>৳${p.price}</strong></div>
+                <div class="mp-stat-row"><span>Every 1 days</span><strong>৳${p.daily}</strong></div>
+                <div class="mp-stat-row"><span>Validity period</span><strong>${p.claimedDays || 0}/${p.days}</strong></div>
+                <div class="mp-stat-row"><span>Total earnings</span><strong>৳${p.total}</strong></div>
+                <div class="mp-stat-row"><span>Already Received</span><strong>৳${p.received || 0}</strong></div>
+              </div>
+              <button class="mp-claim-btn" ${canClaim ? '' : 'disabled'} onclick="claimProductIncome(${p._idx})">${btnLabel}</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    async function claimProductIncome(idx) {
+      if (!currentUser || !Array.isArray(currentUser.products) || !currentUser.products[idx]) return;
+      let p = currentUser.products[idx];
+      if (typeof p === 'string') return showToast('এই পুরানো অর্ডারটি ক্লেইম করা যাবে না।');
+      const now = Date.now();
+      if ((p.lastClaimAt + CLAIM_INTERVAL_MS) > now) return showToast('২৪ ঘণ্টা পূর্ণ হয়নি!');
+      if ((p.claimedDays || 0) >= p.days) return showToast('এই প্রোডাক্টের মেয়াদ শেষ!');
+
+      const amount = Number(p.daily);
+      p.claimedDays = (p.claimedDays || 0) + 1;
+      p.received = Number(((p.received || 0) + amount).toFixed(2));
+      p.lastClaimAt = now;
+
+      currentUser.balance = Number(((currentUser.balance || 0) + amount).toFixed(2));
+      currentUser.today = Number(((currentUser.today || 0) + amount).toFixed(2));
+      currentUser.totalEarnings = Number(((currentUser.totalEarnings || 0) + amount).toFixed(2));
+
+      await dbUpdate(`users/${currentUser.uid}`, {
+        balance: currentUser.balance,
+        today: currentUser.today,
+        totalEarnings: currentUser.totalEarnings,
+        products: currentUser.products
+      });
+
+      showToast(`অভিনন্দন! ৳${amount} আপনার একাউন্টে যোগ হয়েছে।`);
       renderAll();
     }
 
@@ -1214,6 +1447,7 @@
 
     function renderAll() {
       renderProducts();
+      renderMyProducts();
       renderTeams();
       renderNews();
       renderMe();
