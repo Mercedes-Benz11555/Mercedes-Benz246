@@ -201,6 +201,176 @@
     .menu-item { padding: 13px 14px; color: #fff; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.18); cursor: pointer; font-weight: 600; font-size: 0.88rem; }
     .menu-item:last-child { border-bottom: none; }
 
+    /* PREMIUM WITHDRAW HISTORY UI (GREEN LUXURY THEME) */
+    .wh-shell {
+      max-width: 448px;
+      margin: 4px auto 14px;
+      background: linear-gradient(170deg, #0a5831 0%, #073f23 100%);
+      border-radius: 24px;
+      padding: 18px 16px 20px;
+      border: 1.5px solid rgba(187, 247, 208, 0.35);
+      box-shadow: 0 20px 44px rgba(6, 61, 33, 0.45);
+      color: #f0fdf4;
+    }
+    .wh-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .wh-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wh-icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.35);
+    }
+    .wh-title { font-size: 1.18rem; font-weight: 800; color: #ffffff; line-height: 1.15; }
+    .wh-sub { font-size: 0.74rem; color: #bbf7d0; font-weight: 600; }
+    .wh-close {
+      width: 36px; height: 36px; border-radius: 12px;
+      border: 1px solid rgba(187, 247, 208, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff; font-size: 1.15rem; cursor: pointer;
+    }
+    .wh-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .wh-stat {
+      background: rgba(5, 36, 20, 0.72);
+      border: 1px solid rgba(187, 247, 208, 0.2);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .wh-stat span { display: block; font-size: 0.68rem; color: #a7f3d0; font-weight: 600; margin-bottom: 3px; }
+    .wh-stat strong { font-size: 0.98rem; color: #ffffff; font-weight: 800; }
+    .wh-filters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .wh-filter-btn {
+      padding: 7px 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(187, 247, 208, 0.25);
+      background: rgba(5, 36, 20, 0.55);
+      color: #d1fae5;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wh-filter-btn.active {
+      background: #ffffff;
+      color: #09522d;
+      border-color: #ffffff;
+    }
+    .wh-list { display: flex; flex-direction: column; gap: 10px; max-height: 430px; overflow-y: auto; padding-right: 2px; }
+    .wh-item {
+      background: rgba(255, 255, 255, 0.97);
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 13px 14px;
+      border-left: 5px solid #16a34a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+    .wh-item.status-pending { border-left-color: #f59e0b; }
+    .wh-item.status-rejected { border-left-color: #ef4444; }
+    .wh-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .wh-method-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: #e6f5ed;
+      color: #09522d;
+    }
+    .wh-method-pill.bkash { background: #fdf2f8; color: #be185d; }
+    .wh-method-pill.nagad { background: #fff7ed; color: #c2410c; }
+    .wh-status {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .wh-status.Approved { background: #dcfce7; color: #166534; }
+    .wh-status.Pending { background: #fef3c7; color: #92400e; }
+    .wh-status.Rejected { background: #fee2e2; color: #991b1b; }
+    .wh-item-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 0.8rem;
+      color: #334155;
+    }
+    .wh-item-grid strong { color: #0f172a; }
+    .wh-item-foot {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.73rem;
+      color: #64748b;
+    }
+    .wh-copy-btn {
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      color: #09522d;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wh-empty {
+      text-align: center;
+      padding: 28px 16px;
+      background: rgba(5, 36, 20, 0.55);
+      border: 1px dashed rgba(187, 247, 208, 0.35);
+      border-radius: 16px;
+      color: #d1fae5;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* MODAL FOR HISTORY */
+    #withdrawHistoryModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 520;
+      background: rgba(2, 24, 13, 0.72);
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
     /* DEPOSIT */
     .dep-wrapper { max-width: 440px; margin: 0 auto; }
     .dep-card { background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 6px 20px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; }
@@ -221,153 +391,54 @@
     .trx-input { border: 2px solid #93c5fd !important; border-radius: 14px !important; padding: 14px !important; font-size: 1rem !important; }
     .submit-blue-btn { width: 100%; border: none; border-radius: 16px; padding: 15px; background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff; font-size: 1.05rem; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px rgba(37,99,235,0.25); }
 
-    /* WITHDRAW MODAL / SHEET - GREEN THEME (IMAGE DESIGN) */
+    /* WITHDRAW MODAL / SHEET - GREEN THEME */
     .wd-sheet {
-      max-width: 440px;
-      margin: 4px auto 12px;
+      max-width: 440px; margin: 4px auto 12px;
       background: linear-gradient(170deg, #0b5d34 0%, #094828 100%);
-      color: #f0fdf4;
-      border-radius: 24px;
-      padding: 20px 18px 22px;
+      color: #f0fdf4; border-radius: 24px; padding: 20px 18px 22px;
       border: 1.5px solid rgba(187, 247, 208, 0.35);
       box-shadow: 0 18px 42px rgba(6, 61, 33, 0.45);
     }
-    .wd-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-    .wd-title {
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
+    .wd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .wd-title { font-size: 1.32rem; font-weight: 800; color: #ffffff; }
     .wd-close {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 38px; height: 38px; border-radius: 12px;
       border: 1px solid rgba(187, 247, 208, 0.35);
       background: rgba(255, 255, 255, 0.12);
-      color: #ecfdf5;
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      color: #ecfdf5; font-size: 1.2rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
     }
-    .wd-meta {
-      font-size: 0.84rem;
-      color: #bbf7d0;
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
-    .wd-methods {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
+    .wd-meta { font-size: 0.84rem; color: #bbf7d0; margin-bottom: 16px; font-weight: 600; }
+    .wd-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
     .wd-method-card {
-      background: rgba(6, 46, 26, 0.65);
-      border: 1.5px solid rgba(187, 247, 208, 0.25);
-      border-radius: 16px;
-      padding: 12px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
+      background: rgba(6, 46, 26, 0.65); border: 1.5px solid rgba(187, 247, 208, 0.25);
+      border-radius: 16px; padding: 12px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
     }
-    .wd-method-card.active {
-      border-color: #86efac;
-      background: rgba(22, 163, 74, 0.28);
-      box-shadow: 0 0 0 1px #86efac;
-    }
-    .wd-method-name {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 2px;
-    }
-    .wd-method-num {
-      font-size: 0.74rem;
-      color: #bbf7d0;
-      letter-spacing: 0.2px;
-    }
+    .wd-method-card.active { border-color: #86efac; background: rgba(22, 163, 74, 0.28); box-shadow: 0 0 0 1px #86efac; }
+    .wd-method-name { font-size: 0.96rem; font-weight: 800; color: #ffffff; margin-bottom: 2px; }
+    .wd-method-num { font-size: 0.74rem; color: #bbf7d0; }
     .wd-status-pill {
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid #6ee7b7;
-      color: #a7f3d0;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
+      background: rgba(16, 185, 129, 0.2); border: 1px solid #6ee7b7;
+      color: #a7f3d0; font-size: 0.74rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
     }
-    .wd-field-label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #ecfdf5;
-      margin-bottom: 7px;
-    }
+    .wd-field-label { display: block; font-size: 0.88rem; font-weight: 700; color: #ecfdf5; margin-bottom: 7px; }
     .wd-input {
-      width: 100%;
-      padding: 14px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(187, 247, 208, 0.28);
-      background: rgba(5, 36, 20, 0.78);
-      color: #ffffff;
-      font-size: 0.96rem;
-      margin-bottom: 14px;
-      outline: none;
-    }
-    .wd-input::placeholder {
-      color: #86efac;
-      opacity: 0.7;
+      width: 100%; padding: 14px; border-radius: 14px;
+      border: 1px solid rgba(187, 247, 208, 0.28); background: rgba(5, 36, 20, 0.78);
+      color: #ffffff; font-size: 0.96rem; margin-bottom: 14px; outline: none;
     }
     .wd-summary-box {
-      background: rgba(5, 36, 20, 0.78);
-      border: 1px solid rgba(187, 247, 208, 0.22);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
+      background: rgba(5, 36, 20, 0.78); border: 1px solid rgba(187, 247, 208, 0.22);
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 16px;
     }
-    .wd-summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.92rem;
-      color: #d1fae5;
-      font-weight: 600;
-    }
-    .wd-summary-row + .wd-summary-row {
-      margin-top: 8px;
-    }
-    .wd-fee-val {
-      color: #fca5a5;
-      font-weight: 800;
-    }
-    .wd-net-val {
-      color: #6ee7b7;
-      font-weight: 800;
-    }
+    .wd-summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.92rem; color: #d1fae5; font-weight: 600; }
+    .wd-summary-row + .wd-summary-row { margin-top: 8px; }
+    .wd-fee-val { color: #fca5a5; font-weight: 800; }
+    .wd-net-val { color: #6ee7b7; font-weight: 800; }
     .wd-submit-btn {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 16px;
-      background: #ffffff;
-      color: #09522d;
-      font-size: 1.04rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-    }
-    .wd-submit-btn:hover {
-      background: #ecfdf5;
+      width: 100%; padding: 15px; border: none; border-radius: 16px;
+      background: #ffffff; color: #09522d; font-size: 1.04rem; font-weight: 800; cursor: pointer;
     }
 
     /* WELCOME NOTICE MODAL - GREEN THEME */
@@ -395,7 +466,7 @@
     .notice-btn-tg {
       display: block; width: 100%; text-align: center; text-decoration: none;
       background: #ffffff; color: #09522d; font-weight: 800; font-size: 0.95rem;
-      padding: 13px; border-radius: 14px; margin-bottom: 10px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+      padding: 13px; border-radius: 14px; margin-bottom: 10px;
     }
     .notice-btn-wa {
       display: block; width: 100%; text-align: center; text-decoration: none;
@@ -443,6 +514,11 @@
 <body class="no-bg auth-mode">
 
   <div class="toast" id="toast"></div>
+
+  <!-- PREMIUM WITHDRAW HISTORY MODAL -->
+  <div id="withdrawHistoryModal" onclick="if(event.target===this)closeWithdrawHistoryModal()">
+    <div id="whModalHost" style="width:100%;"></div>
+  </div>
 
   <!-- WELCOME NOTICE MODAL (GREEN THEME) -->
   <div id="noticeModal">
@@ -671,7 +747,7 @@
           <div class="me-actions">
             <div class="me-action-btn" onclick="switchPage('deposit')"><div class="me-circle"><i class="fa-solid fa-arrow-up"></i></div>Recharge</div>
             <div class="me-action-btn" onclick="switchPage('withdraw')"><div class="me-circle"><i class="fa-solid fa-arrow-down"></i></div>Withdraws</div>
-            <div class="me-action-btn" onclick="showToast('ফান্ডিং হিস্টোরি নিচে দেখুন')"><div class="me-circle"><i class="fa-solid fa-credit-card"></i></div>Funding details</div>
+            <div class="me-action-btn" onclick="openWithdrawHistory()"><div class="me-circle"><i class="fa-solid fa-credit-card"></i></div>Funding details</div>
           </div>
         </div>
 
@@ -937,6 +1013,7 @@
     const DEPOSIT_NUMBERS = { bKash: "01890773299", Nagad: "01773170184" };
     let selectedDepMethod = "bKash";
     let selectedWithdrawMethod = "Nagad";
+    let whFilter = "All";
 
     const CATEGORY_IMAGES = {
       "Bestselling Series": "assets/prod-bestselling.jpg",
@@ -1129,6 +1206,7 @@
       currentUser = null;
       localStorage.removeItem(SESSION_KEY);
       closeNoticeModal();
+      closeWithdrawHistoryModal();
       if (countdownInterval) clearInterval(countdownInterval);
       document.getElementById('mainApp').style.display = 'none';
       document.getElementById('adminPanel').style.display = 'none';
@@ -1170,7 +1248,6 @@
       const filtered = activeProductCategory === 'ALL'
         ? allProds
         : allProds.filter(p => (p.category || 'Bestselling Series') === activeProductCategory);
-
       const sorted = [...filtered].sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
 
       document.getElementById('productList').innerHTML = sorted.length
@@ -1213,21 +1290,11 @@
         ? currentUser.products
         : Object.values(currentUser.products || {});
 
-      const orderObj = {
-        orderId: 'ORD' + now,
-        prodId: p.id,
-        name: p.name,
-        category: p.category || 'Bestselling Series',
-        price: Number(p.price),
-        daily: Number(p.daily),
-        days: Number(p.days),
-        total: Number(p.total),
-        claimedDays: 0,
-        received: 0,
-        purchasedAt: now,
-        lastClaimAt: now
-      };
-      existingProducts.push(orderObj);
+      existingProducts.push({
+        orderId: 'ORD' + now, prodId: p.id, name: p.name, category: p.category || 'Bestselling Series',
+        price: Number(p.price), daily: Number(p.daily), days: Number(p.days), total: Number(p.total),
+        claimedDays: 0, received: 0, purchasedAt: now, lastClaimAt: now
+      });
 
       await dbUpdate(`users/${currentUser.uid}`, { balance: nextBal, products: existingProducts });
       await writeAuditLog(currentUser.uid, 'BUY_PRODUCT', `${p.name} for ${p.price}`);
@@ -1237,18 +1304,13 @@
       renderAll();
     }
 
-    /* MY PRODUCTS (PERSISTENT TIMER + AUTO 24-HOUR CREDIT) */
     function extractOrderTime(orderId, fallback) {
       if (typeof orderId === 'string') {
         const m = orderId.match(/(\d{10,})/);
-        if (m) {
-          const t = Number(m[1]);
-          if (Number.isFinite(t) && t > 0) return t;
-        }
+        if (m) { const t = Number(m[1]); if (Number.isFinite(t) && t > 0) return t; }
       }
       return fallback;
     }
-
     function toEpochMs(val, fallback) {
       if (typeof val === 'number' && Number.isFinite(val) && val > 0) return val;
       if (typeof val === 'string' && val.trim() !== '') {
@@ -1259,34 +1321,24 @@
       }
       return fallback;
     }
-
     function normalizeOrder(item, idx = 0) {
       const userCreated = toEpochMs(currentUser?.createdAt, Date.now() - CLAIM_INTERVAL_MS);
       if (typeof item === 'string') {
         const matched = Object.values(products).find(x => x.name === item) || Object.values(DEFAULT_PRODUCTS)[0];
         const baseTs = extractOrderTime(item, userCreated);
         return {
-          _idx: idx, orderId: 'LEG' + idx, name: item,
-          category: matched.category || 'Bestselling Series',
-          price: Number(matched.price) || 0, daily: Number(matched.daily) || 0,
-          days: Number(matched.days) || 30, total: Number(matched.total) || 0,
-          claimedDays: 0, received: 0, purchasedAt: baseTs, lastClaimAt: baseTs
+          _idx: idx, orderId: 'LEG' + idx, name: item, category: matched.category || 'Bestselling Series',
+          price: Number(matched.price) || 0, daily: Number(matched.daily) || 0, days: Number(matched.days) || 30,
+          total: Number(matched.total) || 0, claimedDays: 0, received: 0, purchasedAt: baseTs, lastClaimAt: baseTs
         };
       }
       const orderTs = extractOrderTime(item.orderId, userCreated);
       const purchasedAt = toEpochMs(item.purchasedAt, orderTs);
       const lastClaimAt = toEpochMs(item.lastClaimAt, purchasedAt);
       return {
-        ...item,
-        _idx: idx,
-        price: Number(item.price) || 0,
-        daily: Number(item.daily) || 0,
-        days: Number(item.days) || 30,
-        total: Number(item.total) || 0,
-        claimedDays: Number(item.claimedDays) || 0,
-        received: Number(item.received) || 0,
-        purchasedAt,
-        lastClaimAt
+        ...item, _idx: idx, price: Number(item.price) || 0, daily: Number(item.daily) || 0,
+        days: Number(item.days) || 30, total: Number(item.total) || 0, claimedDays: Number(item.claimedDays) || 0,
+        received: Number(item.received) || 0, purchasedAt, lastClaimAt
       };
     }
 
@@ -1296,63 +1348,35 @@
       try {
         const freshUser = await dbGet(`users/${currentUser.uid}`);
         if (freshUser) currentUser = freshUser;
-
-        const raw = Array.isArray(currentUser.products)
-          ? currentUser.products
-          : Object.values(currentUser.products || {});
+        const raw = Array.isArray(currentUser.products) ? currentUser.products : Object.values(currentUser.products || {});
         if (!raw.length) return;
-
         const now = Date.now();
-        let changed = false;
-        let totalCredit = 0;
-
+        let changed = false, totalCredit = 0;
         const updatedList = raw.map((item, idx) => {
           const p = normalizeOrder(item, idx);
           const remainingDays = Math.max(0, p.days - p.claimedDays);
-          let nextLastClaimAt = p.lastClaimAt;
-          let nextClaimedDays = p.claimedDays;
-          let nextReceived = p.received;
-
+          let nextLastClaimAt = p.lastClaimAt, nextClaimedDays = p.claimedDays, nextReceived = p.received;
           if (remainingDays > 0 && (now - p.lastClaimAt) >= CLAIM_INTERVAL_MS) {
             const cycles = Math.min(remainingDays, Math.floor((now - p.lastClaimAt) / CLAIM_INTERVAL_MS));
             if (cycles > 0) {
               const credit = Number((cycles * p.daily).toFixed(2));
-              nextClaimedDays += cycles;
-              nextReceived = Number((nextReceived + credit).toFixed(2));
+              nextClaimedDays += cycles; nextReceived = Number((nextReceived + credit).toFixed(2));
               nextLastClaimAt = p.lastClaimAt + (cycles * CLAIM_INTERVAL_MS);
-              totalCredit = Number((totalCredit + credit).toFixed(2));
-              changed = true;
+              totalCredit = Number((totalCredit + credit).toFixed(2)); changed = true;
             }
           }
-
-          const clean = {
-            ...p,
-            claimedDays: nextClaimedDays,
-            received: nextReceived,
-            lastClaimAt: nextLastClaimAt
-          };
+          const clean = { ...p, claimedDays: nextClaimedDays, received: nextReceived, lastClaimAt: nextLastClaimAt };
           delete clean._idx;
           return clean;
         });
-
         if (changed) {
           const nextBal = Number((Number(currentUser.balance || 0) + totalCredit).toFixed(2));
           const nextToday = Number((Number(currentUser.today || 0) + totalCredit).toFixed(2));
           const nextTotal = Number((Number(currentUser.totalEarnings || 0) + totalCredit).toFixed(2));
-
-          await dbUpdate(`users/${currentUser.uid}`, {
-            balance: nextBal,
-            today: nextToday,
-            totalEarnings: nextTotal,
-            products: updatedList
-          });
+          await dbUpdate(`users/${currentUser.uid}`, { balance: nextBal, today: nextToday, totalEarnings: nextTotal, products: updatedList });
           await writeAuditLog(currentUser.uid, 'AUTO_CLAIM_24H', `+${totalCredit}`);
-
-          currentUser.balance = nextBal;
-          currentUser.today = nextToday;
-          currentUser.totalEarnings = nextTotal;
-          currentUser.products = updatedList;
-          users[currentUser.uid] = currentUser;
+          currentUser.balance = nextBal; currentUser.today = nextToday; currentUser.totalEarnings = nextTotal;
+          currentUser.products = updatedList; users[currentUser.uid] = currentUser;
           if (notifyUser) showToast(`২৪ ঘণ্টার অটো আয় ৳${totalCredit} একাউন্টে জমা হয়েছে!`);
         } else {
           currentUser.products = updatedList;
@@ -1381,30 +1405,17 @@
     function updateClaimCountdowns() {
       const now = Date.now();
       let needAutoCredit = false;
-
       document.querySelectorAll('[data-claim-idx]').forEach(btn => {
         const deadline = Number(btn.getAttribute('data-deadline') || 0);
         const isExpired = btn.getAttribute('data-expired') === '1';
         const daily = btn.getAttribute('data-daily') || '0';
-        if (isExpired) {
-          btn.disabled = true;
-          btn.textContent = 'Expired';
-          return;
-        }
+        if (isExpired) { btn.disabled = true; btn.textContent = 'Expired'; return; }
         const remainingMs = deadline - now;
-        if (remainingMs <= 0) {
-          needAutoCredit = true;
-          btn.disabled = true;
-          btn.textContent = `Auto Credit ৳${daily}...`;
-        } else {
-          btn.disabled = true;
-          btn.textContent = `Auto in ${formatCountdown(remainingMs)}`;
-        }
+        btn.disabled = true;
+        if (remainingMs <= 0) { needAutoCredit = true; btn.textContent = `Auto Credit ৳${daily}...`; }
+        else btn.textContent = `Auto in ${formatCountdown(remainingMs)}`;
       });
-
-      if (needAutoCredit && !autoClaimBusy) {
-        processAutoClaims(true).then(() => renderAll());
-      }
+      if (needAutoCredit && !autoClaimBusy) processAutoClaims(true).then(() => renderAll());
     }
 
     function startMyProductTimer() {
@@ -1412,9 +1423,7 @@
       countdownInterval = setInterval(() => {
         if (!currentUser) return;
         const page = document.getElementById('page-myproducts');
-        if (page && page.classList.contains('active')) {
-          updateClaimCountdowns();
-        }
+        if (page && page.classList.contains('active')) updateClaimCountdowns();
       }, 1000);
     }
 
@@ -1422,32 +1431,16 @@
       if (!currentUser) return;
       document.getElementById('mpToday').textContent = '৳' + (currentUser.today || 0);
       document.getElementById('mpTotal').textContent = '৳' + (currentUser.totalEarnings || 0);
-
-      const raw = Array.isArray(currentUser.products)
-        ? currentUser.products
-        : Object.values(currentUser.products || {});
+      const raw = Array.isArray(currentUser.products) ? currentUser.products : Object.values(currentUser.products || {});
       currentUser.products = raw;
-
-      const normalized = raw.map((item, idx) => normalizeOrder(item, idx));
-      const filtered = normalized.filter(p => {
-        const isExpired = p.claimedDays >= p.days;
-        return myProdTab === 'expired' ? isExpired : !isExpired;
-      });
-
+      const filtered = raw.map((item, idx) => normalizeOrder(item, idx)).filter(p => myProdTab === 'expired' ? p.claimedDays >= p.days : p.claimedDays < p.days);
       const container = document.getElementById('myProductsList');
-      if (!filtered.length) {
-        container.innerHTML = `<div class="mp-empty">No more</div>`;
-        return;
-      }
-
+      if (!filtered.length) { container.innerHTML = `<div class="mp-empty">No more</div>`; return; }
       const now = Date.now();
       container.innerHTML = filtered.map(p => {
         const imgSrc = CATEGORY_IMAGES[p.category] || CATEGORY_IMAGES['Bestselling Series'];
         const isExpired = p.claimedDays >= p.days;
         const deadline = p.lastClaimAt + CLAIM_INTERVAL_MS;
-        const remainingMs = deadline - now;
-        const btnLabel = isExpired ? 'Expired' : `Auto in ${formatCountdown(remainingMs)}`;
-
         return `
         <div class="mp-card">
           <div class="mp-card-top">
@@ -1460,7 +1453,7 @@
                 <div class="mp-stat-row"><span>Total earnings</span><strong>৳${p.total}</strong></div>
                 <div class="mp-stat-row"><span>Already Received</span><strong>৳${p.received}</strong></div>
               </div>
-              <button class="mp-claim-btn" data-claim-idx="${p._idx}" data-deadline="${deadline}" data-expired="${isExpired ? '1' : '0'}" data-daily="${p.daily}" disabled>${btnLabel}</button>
+              <button class="mp-claim-btn" data-claim-idx="${p._idx}" data-deadline="${deadline}" data-expired="${isExpired ? '1' : '0'}" data-daily="${p.daily}" disabled>${isExpired ? 'Expired' : `Auto in ${formatCountdown(deadline - now)}`}</button>
             </div>
           </div>
         </div>`;
@@ -1572,7 +1565,7 @@
       const fee = Number((amount * WITHDRAW_FEE_RATE).toFixed(2));
       const netAmount = Number((amount - fee).toFixed(2));
       const id = 'W' + Date.now();
-      const obj = { id, uid: currentUser.uid, phone: currentUser.phone, method, number, amount, fee, netAmount, status: 'Pending' };
+      const obj = { id, uid: currentUser.uid, phone: currentUser.phone, method, number, amount, fee, netAmount, status: 'Pending', createdAt: Date.now() };
       await dbSet(`withdraws/${id}`, obj);
       withdraws[id] = obj;
       document.getElementById('wdAmount').value = '';
@@ -1580,6 +1573,105 @@
       updateWithdrawFeePreview();
       showToast(`উত্তোলন রিকোয়েস্ট পাঠানো হয়েছে! (5% চার্জ: ৳${fee}, পাবেন: ৳${netAmount})`);
       switchPage('me');
+    }
+
+    /* PREMIUM WITHDRAW HISTORY */
+    function formatWithdrawDate(w) {
+      const ts = Number(w.createdAt) || Number(String(w.id || '').replace(/\D/g, '')) || 0;
+      if (!ts) return 'সাম্প্রতিক';
+      return new Date(ts).toLocaleString('bn-BD', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function setWithdrawHistoryFilter(filter) {
+      whFilter = filter;
+      renderWithdrawHistoryModal();
+    }
+
+    function renderWithdrawHistoryModal() {
+      const host = document.getElementById('whModalHost');
+      if (!host || !currentUser) return;
+
+      const allMine = Object.values(withdraws)
+        .filter(w => w.uid === currentUser.uid)
+        .sort((a, b) => (Number(b.createdAt) || Number(String(b.id || '').replace(/\D/g, '')) || 0) - (Number(a.createdAt) || Number(String(a.id || '').replace(/\D/g, '')) || 0));
+
+      const totalGross = allMine.reduce((sum, w) => sum + Number(w.amount || 0), 0);
+      const totalNet = allMine
+        .filter(w => w.status !== 'Rejected')
+        .reduce((sum, w) => sum + Number(w.netAmount ?? (Number(w.amount || 0) * 0.95)), 0);
+      const pendingCount = allMine.filter(w => w.status === 'Pending').length;
+
+      const filtered = whFilter === 'All' ? allMine : allMine.filter(w => w.status === whFilter);
+
+      const listHtml = filtered.length ? filtered.map(w => {
+        const method = w.method || 'Nagad';
+        const status = w.status || 'Pending';
+        const gross = Number(w.amount || 0);
+        const fee = Number(w.fee ?? (gross * WITHDRAW_FEE_RATE).toFixed(2));
+        const net = Number(w.netAmount ?? (gross - fee).toFixed(2));
+        const mClass = method.toLowerCase().includes('bkash') ? 'bkash' : 'nagad';
+        const sClass = status === 'Pending' ? 'status-pending' : (status === 'Rejected' ? 'status-rejected' : '');
+
+        return `
+          <div class="wh-item ${sClass}">
+            <div class="wh-item-head">
+              <span class="wh-method-pill ${mClass}">
+                <i class="fa-solid fa-wallet"></i> ${method}
+              </span>
+              <span class="wh-status ${status}">${status}</span>
+            </div>
+            <div class="wh-item-grid">
+              <div>ওয়ালেট: <strong>${w.number || '-'}</strong></div>
+              <div>মোট: <strong>৳${gross}</strong></div>
+              <div>চার্জ (5%): <strong style="color:#dc2626;">৳${fee}</strong></div>
+              <div>হাতে পাবেন: <strong style="color:#0f7a44;">৳${net}</strong></div>
+            </div>
+            <div class="wh-item-foot">
+              <span><i class="fa-regular fa-clock"></i> ${formatWithdrawDate(w)} • ${w.id || ''}</span>
+              <button type="button" class="wh-copy-btn" onclick="copyText('${w.number || ''}')">কপি</button>
+            </div>
+          </div>`;
+      }).join('') : `<div class="wh-empty"><i class="fa-solid fa-receipt" style="font-size:1.6rem;margin-bottom:6px;display:block;opacity:0.85;"></i>${whFilter === 'All' ? 'কোনো উত্তোলন হিস্টোরি নেই' : `${whFilter} ক্যাটাগরিতে কোনো রেকর্ড নেই`}</div>`;
+
+      host.innerHTML = `
+        <div class="wh-shell">
+          <div class="wh-top">
+            <div class="wh-title-wrap">
+              <div class="wh-icon-badge"><i class="fa-solid fa-clock-rotate-left"></i></div>
+              <div>
+                <div class="wh-title">Withdraw history</div>
+                <div class="wh-sub">মোট ${allMine.length}টি লেনদেন</div>
+              </div>
+            </div>
+            <button type="button" class="wh-close" onclick="closeWithdrawHistoryModal()" aria-label="Close">×</button>
+          </div>
+
+          <div class="wh-summary">
+            <div class="wh-stat"><span>মোট উত্তোলন</span><strong>৳${totalGross}</strong></div>
+            <div class="wh-stat"><span>মোট নেট</span><strong>৳${Number(totalNet.toFixed(2))}</strong></div>
+            <div class="wh-stat"><span>Pending</span><strong>${pendingCount}</strong></div>
+          </div>
+
+          <div class="wh-filters">
+            ${['All', 'Pending', 'Approved', 'Rejected'].map(f => `
+              <button type="button" class="wh-filter-btn ${whFilter === f ? 'active' : ''}" onclick="setWithdrawHistoryFilter('${f}')">${f}</button>
+            `).join('')}
+          </div>
+
+          <div class="wh-list">${listHtml}</div>
+        </div>`;
+    }
+
+    async function openWithdrawHistory() {
+      whFilter = 'All';
+      const freshWd = await dbGet('withdraws');
+      if (freshWd) withdraws = freshWd;
+      renderWithdrawHistoryModal();
+      document.getElementById('withdrawHistoryModal').style.display = 'flex';
+    }
+
+    function closeWithdrawHistoryModal() {
+      document.getElementById('withdrawHistoryModal').style.display = 'none';
     }
 
     async function openGiftModal() {
@@ -1600,17 +1692,9 @@
       await dbUpdate(`users/${currentUser.uid}`, { balance: nextBal, totalEarnings: nextTotal });
       await writeAuditLog(currentUser.uid, 'GIFT_CODE', `${g.code} +${g.amount}`);
 
-      g.used = nextUsed;
-      currentUser.balance = nextBal;
-      currentUser.totalEarnings = nextTotal;
+      g.used = nextUsed; currentUser.balance = nextBal; currentUser.totalEarnings = nextTotal;
       showToast('অভিনন্দন! ৳' + g.amount + ' বোনাস পেয়েছেন।');
       renderAll();
-    }
-
-    function openWithdrawHistory() {
-      const myWd = Object.values(withdraws).filter(w => w.uid === currentUser.uid);
-      if (!myWd.length) return showToast('কোনো উত্তোলন হিস্টোরি নেই');
-      alert(myWd.map(w => `${w.method} ${w.number} - ৳${w.amount} (Fee: ৳${w.fee || 0}, Net: ৳${w.netAmount || w.amount}) [${w.status}]`).join('\n'));
     }
 
     /* ADMIN */
@@ -1776,13 +1860,9 @@
       const editId = document.getElementById('prodEditId').value;
       const id = editId || ('P' + Date.now());
       const obj = {
-        id,
-        name: document.getElementById('prodName').value.trim(),
-        category: document.getElementById('prodCategory').value,
-        price: Number(document.getElementById('prodPrice').value),
-        days: Number(document.getElementById('prodDays').value),
-        daily: Number(document.getElementById('prodDaily').value),
-        total: Number(document.getElementById('prodTotal').value),
+        id, name: document.getElementById('prodName').value.trim(), category: document.getElementById('prodCategory').value,
+        price: Number(document.getElementById('prodPrice').value), days: Number(document.getElementById('prodDays').value),
+        daily: Number(document.getElementById('prodDaily').value), total: Number(document.getElementById('prodTotal').value),
         limit: Number(document.getElementById('prodLimit').value)
       };
       if (!obj.name || !obj.price || !obj.days || !obj.daily) return showToast('প্রোডাক্টের প্রয়োজনীয় তথ্য দিন');
@@ -1790,27 +1870,20 @@
       products[id] = obj;
       resetProductForm();
       showToast(editId ? 'প্রোডাক্ট আপডেট হয়েছে!' : 'নতুন প্রোডাক্ট যোগ হয়েছে!');
-      renderAdminProducts();
-      renderProducts();
+      renderAdminProducts(); renderProducts();
     }
     function editProduct(id) {
       const p = products[id]; if (!p) return;
-      document.getElementById('prodEditId').value = p.id;
-      document.getElementById('prodName').value = p.name;
-      document.getElementById('prodCategory').value = p.category || 'Bestselling Series';
-      document.getElementById('prodPrice').value = p.price;
-      document.getElementById('prodDays').value = p.days;
-      document.getElementById('prodDaily').value = p.daily;
-      document.getElementById('prodTotal').value = p.total;
-      document.getElementById('prodLimit').value = p.limit;
+      document.getElementById('prodEditId').value = p.id; document.getElementById('prodName').value = p.name;
+      document.getElementById('prodCategory').value = p.category || 'Bestselling Series'; document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodDays').value = p.days; document.getElementById('prodDaily').value = p.daily;
+      document.getElementById('prodTotal').value = p.total; document.getElementById('prodLimit').value = p.limit;
     }
     async function deleteProduct(id) {
       if (!confirm('এই প্রোডাক্টটি ডিলিট করতে চান?')) return;
-      await dbDelete(`products/${id}`);
-      delete products[id];
+      await dbDelete(`products/${id}`); delete products[id];
       showToast('প্রোডাক্ট ডিলিট হয়েছে!');
-      renderAdminProducts();
-      renderProducts();
+      renderAdminProducts(); renderProducts();
     }
     function renderAdminProducts() {
       const arr = Object.values(products).sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
@@ -1835,17 +1908,13 @@
       const obj = { id, title, body, date: new Date().toLocaleDateString('bn-BD') };
       await dbSet(`announcements/${id}`, obj);
       announcements[id] = obj;
-      document.getElementById('newsEditId').value = '';
-      document.getElementById('newsTitle').value = '';
-      document.getElementById('newsBody').value = '';
+      document.getElementById('newsEditId').value = ''; document.getElementById('newsTitle').value = ''; document.getElementById('newsBody').value = '';
       showToast('Announcement সেভ হয়েছে!');
       renderAdmin();
     }
     function editNews(id) {
       const a = announcements[id]; if (!a) return;
-      document.getElementById('newsEditId').value = a.id;
-      document.getElementById('newsTitle').value = a.title;
-      document.getElementById('newsBody').value = a.body;
+      document.getElementById('newsEditId').value = a.id; document.getElementById('newsTitle').value = a.title; document.getElementById('newsBody').value = a.body;
     }
 
     async function createGiftCode() {
@@ -1856,9 +1925,7 @@
       const obj = { code, amount, limit, used: 0 };
       await dbSet(`giftCodes/${code}`, obj);
       giftCodes[code] = obj;
-      document.getElementById('gcCode').value = '';
-      document.getElementById('gcAmount').value = '';
-      document.getElementById('gcLimit').value = '';
+      document.getElementById('gcCode').value = ''; document.getElementById('gcAmount').value = ''; document.getElementById('gcLimit').value = '';
       showToast('গিফট কোড তৈরি হয়েছে!');
       renderAdmin();
     }
