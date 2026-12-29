@@ -124,7 +124,6 @@
     .page { display: none; }
     .page.active { display: block; }
 
-    /* Home Hero Banner - ক্লিয়ার ছবি */
     .hero-banner {
       background-image: var(--hero-banner-image);
       background-size: cover; background-position: center; background-repeat: no-repeat;
@@ -177,7 +176,7 @@
     .mp-stats { flex: 1; font-size: 0.82rem; display: flex; flex-direction: column; justify-content: space-between; }
     .mp-stat-row { display: flex; justify-content: space-between; color: #334155; margin-bottom: 3px; }
     .mp-stat-row strong { color: #0f172a; }
-    .mp-claim-btn { width: 100%; margin-top: 8px; padding: 10px; border: none; border-radius: 24px; font-weight: 700; font-size: 0.9rem; cursor: pointer; background: #16a34a; color: #fff; }
+    .mp-claim-btn { width: 100%; margin-top: 8px; padding: 10px; border: none; border-radius: 24px; font-weight: 700; font-size: 0.9rem; cursor: pointer; background: #16a34a; color: #fff; font-variant-numeric: tabular-nums; }
     .mp-claim-btn:disabled { background: #9ca3af; cursor: not-allowed; }
     .mp-empty { text-align: center; color: #fff; font-weight: 700; padding: 24px; text-shadow: 0 2px 6px rgba(0,0,0,0.75); }
 
@@ -223,42 +222,39 @@
     .submit-blue-btn { width: 100%; border: none; border-radius: 16px; padding: 15px; background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff; font-size: 1.05rem; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px rgba(37,99,235,0.25); }
 
     /* WITHDRAW FEE BOX */
-    .wd-fee-box {
-      background: #fef9c3; border: 1px solid #facc15; color: #713f12;
-      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.84rem;
-    }
+    .wd-fee-box { background: #fef9c3; border: 1px solid #facc15; color: #713f12; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.84rem; }
     .wd-fee-box strong { display: block; margin-bottom: 3px; font-size: 0.9rem; }
 
-    /* WELCOME NOTICE MODAL */
+    /* WELCOME NOTICE MODAL - GREEN THEME */
     #noticeModal {
       display: none; position: fixed; inset: 0; z-index: 500;
-      background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px);
       justify-content: center; align-items: center; padding: 16px;
     }
     .notice-card {
-      width: 100%; max-width: 420px; background: #14191f; color: #f8fafc;
-      border-radius: 22px; padding: 20px; border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      width: 100%; max-width: 420px;
+      background: linear-gradient(165deg, #0b5d34 0%, #0f7a44 58%, #084225 100%);
+      color: #f0fdf4; border-radius: 22px; padding: 20px;
+      border: 1.5px solid rgba(187, 247, 208, 0.45);
+      box-shadow: 0 20px 50px rgba(6, 61, 33, 0.55);
     }
     .notice-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-    .notice-sub { font-size: 0.78rem; color: #94a3b8; }
-    .notice-title { font-size: 1.35rem; font-weight: 800; color: #fff; margin-top: 2px; }
+    .notice-sub { font-size: 0.78rem; color: #bbf7d0; font-weight: 600; }
+    .notice-title { font-size: 1.35rem; font-weight: 800; color: #ffffff; margin-top: 2px; }
     .notice-close {
-      width: 34px; height: 34px; border-radius: 50%; border: none;
-      background: rgba(255,255,255,0.12); color: #fff; font-size: 1.1rem; cursor: pointer;
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16); color: #ffffff; font-size: 1.1rem; cursor: pointer;
     }
-    .notice-body {
-      font-size: 0.9rem; line-height: 1.65; color: #e2e8f0;
-      white-space: pre-line; margin-bottom: 16px; max-height: 300px; overflow-y: auto;
-    }
+    .notice-body { font-size: 0.9rem; line-height: 1.65; color: #ecfdf5; white-space: pre-line; margin-bottom: 16px; max-height: 300px; overflow-y: auto; }
     .notice-btn-tg {
       display: block; width: 100%; text-align: center; text-decoration: none;
-      background: #ffffff; color: #0f172a; font-weight: 800; font-size: 0.95rem;
-      padding: 13px; border-radius: 14px; margin-bottom: 10px;
+      background: #ffffff; color: #09522d; font-weight: 800; font-size: 0.95rem;
+      padding: 13px; border-radius: 14px; margin-bottom: 10px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
     }
     .notice-btn-wa {
       display: block; width: 100%; text-align: center; text-decoration: none;
-      background: #1e293b; color: #ffffff; border: 1px solid rgba(255,255,255,0.16);
+      background: #063d21; color: #ffffff; border: 1px solid #86efac;
       font-weight: 800; font-size: 0.95rem; padding: 13px; border-radius: 14px;
     }
 
@@ -303,7 +299,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- WELCOME NOTICE MODAL -->
+  <!-- WELCOME NOTICE MODAL (GREEN THEME) -->
   <div id="noticeModal">
     <div class="notice-card">
       <div class="notice-head">
@@ -716,7 +712,6 @@
           <div id="adminNewsList"></div>
         </div>
 
-        <!-- POPUP NOTICE EDITOR -->
         <div id="atab-popup" class="atab" style="display:none;">
           <h3 style="margin-bottom:10px;">Welcome Popup Notice Edit</h3>
           <div style="background:#fff; padding:14px; border-radius:12px;">
@@ -789,7 +784,6 @@
     let currentUser = null;
     let countdownInterval = null;
 
-    // 1% - 100% LOADING
     (function startLoader() {
       let pct = 1;
       const bar = document.getElementById('loaderBar');
@@ -1053,6 +1047,17 @@
     }
 
     /* MY PRODUCTS (24-HOUR CLAIM LOGIC) */
+    function toEpochMs(val, fallback) {
+      if (typeof val === 'number' && Number.isFinite(val) && val > 0) return val;
+      if (typeof val === 'string' && val.trim() !== '') {
+        const asNum = Number(val);
+        if (Number.isFinite(asNum) && asNum > 0) return asNum;
+        const parsed = Date.parse(val);
+        if (Number.isFinite(parsed) && parsed > 0) return parsed;
+      }
+      return fallback;
+    }
+
     function normalizeOrder(item, idx = 0) {
       const now = Date.now();
       if (typeof item === 'string') {
@@ -1065,7 +1070,8 @@
           claimedDays: 0, received: 0, lastClaimAt: now
         };
       }
-      const baseTime = Number(item.lastClaimAt || item.purchasedAt || now);
+      const fallback = toEpochMs(item.purchasedAt, now);
+      const lastClaimAt = toEpochMs(item.lastClaimAt, fallback);
       return {
         ...item,
         _idx: idx,
@@ -1075,7 +1081,7 @@
         total: Number(item.total) || 0,
         claimedDays: Number(item.claimedDays) || 0,
         received: Number(item.received) || 0,
-        lastClaimAt: isNaN(baseTime) ? now : baseTime
+        lastClaimAt
       };
     }
 
@@ -1087,12 +1093,34 @@
     }
 
     function formatCountdown(ms) {
-      const clamped = Math.max(0, Math.min(CLAIM_INTERVAL_MS, Math.floor(ms)));
+      const clamped = Math.max(0, Math.floor(ms));
       const totalSec = Math.floor(clamped / 1000);
       const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
       const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
       const s = String(totalSec % 60).padStart(2, '0');
       return `${h}:${m}:${s}`;
+    }
+
+    function updateClaimCountdowns() {
+      const now = Date.now();
+      document.querySelectorAll('[data-claim-idx]').forEach(btn => {
+        const deadline = Number(btn.getAttribute('data-deadline') || 0);
+        const isExpired = btn.getAttribute('data-expired') === '1';
+        const daily = btn.getAttribute('data-daily') || '0';
+        if (isExpired) {
+          btn.disabled = true;
+          btn.textContent = 'Expired';
+          return;
+        }
+        const remainingMs = deadline - now;
+        if (remainingMs <= 0) {
+          btn.disabled = false;
+          btn.textContent = `Receive ৳${daily}`;
+        } else {
+          btn.disabled = true;
+          btn.textContent = `${formatCountdown(remainingMs)} Receive`;
+        }
+      });
     }
 
     function startMyProductTimer() {
@@ -1101,22 +1129,7 @@
         if (!currentUser) return;
         const page = document.getElementById('page-myproducts');
         if (!page || !page.classList.contains('active')) return;
-        const now = Date.now();
-        document.querySelectorAll('[data-claim-idx]').forEach(btn => {
-          const idx = Number(btn.getAttribute('data-claim-idx'));
-          const rawItem = currentUser.products?.[idx];
-          if (!rawItem) return;
-          const p = normalizeOrder(rawItem, idx);
-          const isExpired = p.claimedDays >= p.days;
-          const remainingMs = (p.lastClaimAt + CLAIM_INTERVAL_MS) - now;
-          if (isExpired) {
-            btn.disabled = true; btn.textContent = 'Expired';
-          } else if (remainingMs <= 0) {
-            btn.disabled = false; btn.textContent = `Receive ৳${p.daily}`;
-          } else {
-            btn.disabled = true; btn.textContent = `${formatCountdown(remainingMs)} Receive`;
-          }
-        });
+        updateClaimCountdowns();
       }, 1000);
     }
 
@@ -1146,7 +1159,8 @@
       container.innerHTML = filtered.map(p => {
         const imgSrc = CATEGORY_IMAGES[p.category] || CATEGORY_IMAGES['Bestselling Series'];
         const isExpired = p.claimedDays >= p.days;
-        const remainingMs = (p.lastClaimAt + CLAIM_INTERVAL_MS) - now;
+        const deadline = p.lastClaimAt + CLAIM_INTERVAL_MS;
+        const remainingMs = deadline - now;
         const canClaim = !isExpired && remainingMs <= 0;
         const btnLabel = isExpired ? 'Expired' : (canClaim ? `Receive ৳${p.daily}` : `${formatCountdown(remainingMs)} Receive`);
 
@@ -1162,11 +1176,12 @@
                 <div class="mp-stat-row"><span>Total earnings</span><strong>৳${p.total}</strong></div>
                 <div class="mp-stat-row"><span>Already Received</span><strong>৳${p.received}</strong></div>
               </div>
-              <button class="mp-claim-btn" data-claim-idx="${p._idx}" ${canClaim ? '' : 'disabled'} onclick="claimProductIncome(${p._idx})">${btnLabel}</button>
+              <button class="mp-claim-btn" data-claim-idx="${p._idx}" data-deadline="${deadline}" data-expired="${isExpired ? '1' : '0'}" data-daily="${p.daily}" ${canClaim ? '' : 'disabled'} onclick="claimProductIncome(${p._idx})">${btnLabel}</button>
             </div>
           </div>
         </div>`;
       }).join('');
+      updateClaimCountdowns();
     }
 
     async function claimProductIncome(idx) {
