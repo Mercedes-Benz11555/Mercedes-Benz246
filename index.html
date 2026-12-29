@@ -463,7 +463,7 @@
         <div id="productList"></div>
       </section>
 
-      <!-- MY PRODUCTS (24-HOUR CLAIM) -->
+      <!-- MY PRODUCTS (AUTO 24-HOUR CLAIM) -->
       <section id="page-myproducts" class="page">
         <div class="mp-header">
           <button class="mp-back" onclick="switchPage('me')">← Back</button>
@@ -756,7 +756,7 @@
 
     const DEFAULT_POPUP_NOTICE = {
       title: "ঘোষণা",
-      body: "🎉 Mercedes-Benz-এ আপনাকে স্বাগতম!\n🎁 সাইন-আপ বোনাস: ৳100!\n⏱️ প্রোডাক্ট কিনলেই ২৪ ঘণ্টা পর ক্লেইম করে আয় রিসিভ করুন।\n💰 সর্বনিম্ন উত্তোলন: ৳110\n📉 উত্তোলন চার্জ: 5%",
+      body: "🎉 Mercedes-Benz-এ আপনাকে স্বাগতম!\n🎁 সাইন-আপ বোনাস: ৳100!\n⏱️ প্রোডাক্ট কিনলেই ২৪ ঘণ্টা পর অটো আয় জমা হবে।\n💰 সর্বনিম্ন উত্তোলন: ৳110\n📉 উত্তোলন চার্জ: 5%",
       telegramUrl: "https://t.me/+XUwiuE7Tw-0zMGI1",
       whatsappUrl: "https://chat.whatsapp.com/KpJHPyN1t1uAgnH1nOlktP?s=cl&p=a&iam=2"
     };
@@ -785,6 +785,7 @@
     let myProdTab = 'unexpired';
     let currentUser = null;
     let countdownInterval = null;
+    let autoClaimBusy = false;
 
     (function startLoader() {
       let pct = 1;
@@ -859,7 +860,7 @@
       await loadAllData();
       if (savedUid && users[savedUid] && !users[savedUid].frozen) {
         currentUser = users[savedUid];
-        enterUserApp(true);
+        await enterUserApp(true);
       } else {
         document.getElementById('authScreen').style.display = 'flex';
       }
@@ -908,7 +909,7 @@
       currentUser = newUser;
       localStorage.setItem(SESSION_KEY, uid);
       showToast('অভিনন্দন! সাইন আপ বোনাস ৳100 পেয়েছেন।');
-      enterUserApp(true);
+      await enterUserApp(true);
     }
 
     async function handleLogin() {
@@ -933,16 +934,17 @@
       if (u.frozen) return showToast('আপনার একাউন্টটি ফ্রিজ করা হয়েছে!');
       currentUser = u;
       localStorage.setItem(SESSION_KEY, u.uid);
-      enterUserApp(true);
+      await enterUserApp(true);
     }
 
-    function enterUserApp(showPopup = false) {
+    async function enterUserApp(showPopup = false) {
       document.getElementById('authScreen').style.display = 'none';
       document.getElementById('adminPanel').style.display = 'none';
       document.getElementById('mainApp').style.display = 'block';
       document.body.classList.remove('no-bg', 'auth-mode');
       syncDepositUI();
       updateWithdrawFeePreview();
+      await processAutoClaims(true);
       startMyProductTimer();
       renderAll();
       if (showPopup) openNoticeModal();
@@ -959,13 +961,14 @@
       document.body.classList.add('no-bg', 'auth-mode');
     }
 
-    function switchPage(page) {
+    async function switchPage(page) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + page).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
       if (page === 'deposit' || page === 'withdraw') document.body.classList.add('no-bg');
       else document.body.classList.remove('no-bg');
       if (page === 'withdraw') updateWithdrawFeePreview();
+      if (page === 'myproducts' && currentUser) await processAutoClaims(true);
       renderAll();
       if (page === 'home' && currentUser) openNoticeModal();
     }
@@ -1052,11 +1055,22 @@
       await writeAuditLog(currentUser.uid, 'BUY_PRODUCT', `${p.name} for ${p.price}`);
       currentUser.balance = nextBal;
       currentUser.products = existingProducts;
-      showToast(p.name + ' সফলভাবে চালু হয়েছে! My products-এ দেখুন।');
+      showToast(p.name + ' চালু হয়েছে! ২৪ ঘণ্টা পরপর অটো আয় জমা হবে।');
       renderAll();
     }
 
-    /* MY PRODUCTS (24-HOUR CLAIM LOGIC) */
+    /* MY PRODUCTS (PERSISTENT TIMER + AUTO 24-HOUR CREDIT) */
+    function extractOrderTime(orderId, fallback) {
+      if (typeof orderId === 'string') {
+        const m = orderId.match(/(\d{10,})/);
+        if (m) {
+          const t = Number(m[1]);
+          if (Number.isFinite(t) && t > 0) return t;
+        }
+      }
+      return fallback;
+    }
+
     function toEpochMs(val, fallback) {
       if (typeof val === 'number' && Number.isFinite(val) && val > 0) return val;
       if (typeof val === 'string' && val.trim() !== '') {
@@ -1069,19 +1083,21 @@
     }
 
     function normalizeOrder(item, idx = 0) {
-      const now = Date.now();
+      const userCreated = toEpochMs(currentUser?.createdAt, Date.now() - CLAIM_INTERVAL_MS);
       if (typeof item === 'string') {
         const matched = Object.values(products).find(x => x.name === item) || Object.values(DEFAULT_PRODUCTS)[0];
+        const baseTs = extractOrderTime(item, userCreated);
         return {
           _idx: idx, orderId: 'LEG' + idx, name: item,
           category: matched.category || 'Bestselling Series',
           price: Number(matched.price) || 0, daily: Number(matched.daily) || 0,
           days: Number(matched.days) || 30, total: Number(matched.total) || 0,
-          claimedDays: 0, received: 0, lastClaimAt: now
+          claimedDays: 0, received: 0, purchasedAt: baseTs, lastClaimAt: baseTs
         };
       }
-      const fallback = toEpochMs(item.purchasedAt, now);
-      const lastClaimAt = toEpochMs(item.lastClaimAt, fallback);
+      const orderTs = extractOrderTime(item.orderId, userCreated);
+      const purchasedAt = toEpochMs(item.purchasedAt, orderTs);
+      const lastClaimAt = toEpochMs(item.lastClaimAt, purchasedAt);
       return {
         ...item,
         _idx: idx,
@@ -1091,8 +1107,81 @@
         total: Number(item.total) || 0,
         claimedDays: Number(item.claimedDays) || 0,
         received: Number(item.received) || 0,
+        purchasedAt,
         lastClaimAt
       };
+    }
+
+    async function processAutoClaims(notifyUser = false) {
+      if (!currentUser || autoClaimBusy) return;
+      autoClaimBusy = true;
+      try {
+        const freshUser = await dbGet(`users/${currentUser.uid}`);
+        if (freshUser) currentUser = freshUser;
+
+        const raw = Array.isArray(currentUser.products)
+          ? currentUser.products
+          : Object.values(currentUser.products || {});
+        if (!raw.length) return;
+
+        const now = Date.now();
+        let changed = false;
+        let totalCredit = 0;
+
+        const updatedList = raw.map((item, idx) => {
+          const p = normalizeOrder(item, idx);
+          const remainingDays = Math.max(0, p.days - p.claimedDays);
+          let nextLastClaimAt = p.lastClaimAt;
+          let nextClaimedDays = p.claimedDays;
+          let nextReceived = p.received;
+
+          if (remainingDays > 0 && (now - p.lastClaimAt) >= CLAIM_INTERVAL_MS) {
+            const cycles = Math.min(remainingDays, Math.floor((now - p.lastClaimAt) / CLAIM_INTERVAL_MS));
+            if (cycles > 0) {
+              const credit = Number((cycles * p.daily).toFixed(2));
+              nextClaimedDays += cycles;
+              nextReceived = Number((nextReceived + credit).toFixed(2));
+              nextLastClaimAt = p.lastClaimAt + (cycles * CLAIM_INTERVAL_MS);
+              totalCredit = Number((totalCredit + credit).toFixed(2));
+              changed = true;
+            }
+          }
+
+          const clean = {
+            ...p,
+            claimedDays: nextClaimedDays,
+            received: nextReceived,
+            lastClaimAt: nextLastClaimAt
+          };
+          delete clean._idx;
+          return clean;
+        });
+
+        if (changed) {
+          const nextBal = Number((Number(currentUser.balance || 0) + totalCredit).toFixed(2));
+          const nextToday = Number((Number(currentUser.today || 0) + totalCredit).toFixed(2));
+          const nextTotal = Number((Number(currentUser.totalEarnings || 0) + totalCredit).toFixed(2));
+
+          await dbUpdate(`users/${currentUser.uid}`, {
+            balance: nextBal,
+            today: nextToday,
+            totalEarnings: nextTotal,
+            products: updatedList
+          });
+          await writeAuditLog(currentUser.uid, 'AUTO_CLAIM_24H', `+${totalCredit}`);
+
+          currentUser.balance = nextBal;
+          currentUser.today = nextToday;
+          currentUser.totalEarnings = nextTotal;
+          currentUser.products = updatedList;
+          users[currentUser.uid] = currentUser;
+          if (notifyUser) showToast(`২৪ ঘণ্টার অটো আয় ৳${totalCredit} একাউন্টে জমা হয়েছে!`);
+        } else {
+          currentUser.products = updatedList;
+        }
+      } finally {
+        autoClaimBusy = false;
+      }
     }
 
     function setMyProdTab(tab) {
@@ -1113,6 +1202,8 @@
 
     function updateClaimCountdowns() {
       const now = Date.now();
+      let needAutoCredit = false;
+
       document.querySelectorAll('[data-claim-idx]').forEach(btn => {
         const deadline = Number(btn.getAttribute('data-deadline') || 0);
         const isExpired = btn.getAttribute('data-expired') === '1';
@@ -1124,13 +1215,18 @@
         }
         const remainingMs = deadline - now;
         if (remainingMs <= 0) {
-          btn.disabled = false;
-          btn.textContent = `Receive ৳${daily}`;
+          needAutoCredit = true;
+          btn.disabled = true;
+          btn.textContent = `Auto Credit ৳${daily}...`;
         } else {
           btn.disabled = true;
-          btn.textContent = `${formatCountdown(remainingMs)} Receive`;
+          btn.textContent = `Auto in ${formatCountdown(remainingMs)}`;
         }
       });
+
+      if (needAutoCredit && !autoClaimBusy) {
+        processAutoClaims(true).then(() => renderAll());
+      }
     }
 
     function startMyProductTimer() {
@@ -1138,8 +1234,9 @@
       countdownInterval = setInterval(() => {
         if (!currentUser) return;
         const page = document.getElementById('page-myproducts');
-        if (!page || !page.classList.contains('active')) return;
-        updateClaimCountdowns();
+        if (page && page.classList.contains('active')) {
+          updateClaimCountdowns();
+        }
       }, 1000);
     }
 
@@ -1171,8 +1268,7 @@
         const isExpired = p.claimedDays >= p.days;
         const deadline = p.lastClaimAt + CLAIM_INTERVAL_MS;
         const remainingMs = deadline - now;
-        const canClaim = !isExpired && remainingMs <= 0;
-        const btnLabel = isExpired ? 'Expired' : (canClaim ? `Receive ৳${p.daily}` : `${formatCountdown(remainingMs)} Receive`);
+        const btnLabel = isExpired ? 'Expired' : `Auto in ${formatCountdown(remainingMs)}`;
 
         return `
         <div class="mp-card">
@@ -1186,50 +1282,12 @@
                 <div class="mp-stat-row"><span>Total earnings</span><strong>৳${p.total}</strong></div>
                 <div class="mp-stat-row"><span>Already Received</span><strong>৳${p.received}</strong></div>
               </div>
-              <button class="mp-claim-btn" data-claim-idx="${p._idx}" data-deadline="${deadline}" data-expired="${isExpired ? '1' : '0'}" data-daily="${p.daily}" ${canClaim ? '' : 'disabled'} onclick="claimProductIncome(${p._idx})">${btnLabel}</button>
+              <button class="mp-claim-btn" data-claim-idx="${p._idx}" data-deadline="${deadline}" data-expired="${isExpired ? '1' : '0'}" data-daily="${p.daily}" disabled>${btnLabel}</button>
             </div>
           </div>
         </div>`;
       }).join('');
       updateClaimCountdowns();
-    }
-
-    async function claimProductIncome(idx) {
-      const freshUser = await dbGet(`users/${currentUser.uid}`);
-      if (freshUser) currentUser = freshUser;
-      const list = Array.isArray(currentUser.products) ? currentUser.products : Object.values(currentUser.products || {});
-      if (!list[idx]) return;
-
-      const p = normalizeOrder(list[idx], idx);
-      const now = Date.now();
-      if ((p.lastClaimAt + CLAIM_INTERVAL_MS) > now) return showToast('২৪ ঘণ্টা পূর্ণ হয়নি!');
-      if (p.claimedDays >= p.days) return showToast('এই প্রোডাক্টের মেয়াদ শেষ!');
-
-      const amount = Number(p.daily);
-      const updatedOrder = {
-        ...p,
-        claimedDays: p.claimedDays + 1,
-        received: Number((p.received + amount).toFixed(2)),
-        lastClaimAt: now
-      };
-      delete updatedOrder._idx;
-      list[idx] = updatedOrder;
-
-      const nextBal = Number((Number(currentUser.balance || 0) + amount).toFixed(2));
-      const nextToday = Number((Number(currentUser.today || 0) + amount).toFixed(2));
-      const nextTotal = Number((Number(currentUser.totalEarnings || 0) + amount).toFixed(2));
-
-      await dbUpdate(`users/${currentUser.uid}`, {
-        balance: nextBal, today: nextToday, totalEarnings: nextTotal, products: list
-      });
-      await writeAuditLog(currentUser.uid, 'CLAIM_PRODUCT', `${p.name} +${amount}`);
-
-      currentUser.balance = nextBal;
-      currentUser.today = nextToday;
-      currentUser.totalEarnings = nextTotal;
-      currentUser.products = list;
-      showToast(`অভিনন্দন! ৳${amount} আপনার একাউন্টে যোগ হয়েছে।`);
-      renderAll();
     }
 
     function copyRef() {
