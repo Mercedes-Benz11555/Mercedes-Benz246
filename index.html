@@ -221,9 +221,154 @@
     .trx-input { border: 2px solid #93c5fd !important; border-radius: 14px !important; padding: 14px !important; font-size: 1rem !important; }
     .submit-blue-btn { width: 100%; border: none; border-radius: 16px; padding: 15px; background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff; font-size: 1.05rem; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px rgba(37,99,235,0.25); }
 
-    /* WITHDRAW FEE BOX */
-    .wd-fee-box { background: #fef9c3; border: 1px solid #facc15; color: #713f12; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.84rem; }
-    .wd-fee-box strong { display: block; margin-bottom: 3px; font-size: 0.9rem; }
+    /* WITHDRAW MODAL / SHEET - GREEN THEME (IMAGE DESIGN) */
+    .wd-sheet {
+      max-width: 440px;
+      margin: 4px auto 12px;
+      background: linear-gradient(170deg, #0b5d34 0%, #094828 100%);
+      color: #f0fdf4;
+      border-radius: 24px;
+      padding: 20px 18px 22px;
+      border: 1.5px solid rgba(187, 247, 208, 0.35);
+      box-shadow: 0 18px 42px rgba(6, 61, 33, 0.45);
+    }
+    .wd-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .wd-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .wd-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(187, 247, 208, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ecfdf5;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wd-meta {
+      font-size: 0.84rem;
+      color: #bbf7d0;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .wd-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .wd-method-card {
+      background: rgba(6, 46, 26, 0.65);
+      border: 1.5px solid rgba(187, 247, 208, 0.25);
+      border-radius: 16px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .wd-method-card.active {
+      border-color: #86efac;
+      background: rgba(22, 163, 74, 0.28);
+      box-shadow: 0 0 0 1px #86efac;
+    }
+    .wd-method-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+    .wd-method-num {
+      font-size: 0.74rem;
+      color: #bbf7d0;
+      letter-spacing: 0.2px;
+    }
+    .wd-status-pill {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #6ee7b7;
+      color: #a7f3d0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .wd-field-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ecfdf5;
+      margin-bottom: 7px;
+    }
+    .wd-input {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(187, 247, 208, 0.28);
+      background: rgba(5, 36, 20, 0.78);
+      color: #ffffff;
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .wd-input::placeholder {
+      color: #86efac;
+      opacity: 0.7;
+    }
+    .wd-summary-box {
+      background: rgba(5, 36, 20, 0.78);
+      border: 1px solid rgba(187, 247, 208, 0.22);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .wd-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      color: #d1fae5;
+      font-weight: 600;
+    }
+    .wd-summary-row + .wd-summary-row {
+      margin-top: 8px;
+    }
+    .wd-fee-val {
+      color: #fca5a5;
+      font-weight: 800;
+    }
+    .wd-net-val {
+      color: #6ee7b7;
+      font-weight: 800;
+    }
+    .wd-submit-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #09522d;
+      font-size: 1.04rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .wd-submit-btn:hover {
+      background: #ecfdf5;
+    }
 
     /* WELCOME NOTICE MODAL - GREEN THEME */
     #noticeModal {
@@ -595,24 +740,52 @@
         </div>
       </section>
 
-      <!-- WITHDRAW -->
+      <!-- WITHDRAW (GREEN IMAGE DESIGN) -->
       <section id="page-withdraw" class="page">
-        <div style="background:#fff; padding:16px; border-radius:16px; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-          <button class="btn btn-dark btn-sm" style="margin-bottom:12px;" onclick="switchPage('me')">← ফিরে যান</button>
-          <h3 style="color:var(--primary-dark); margin-bottom:10px;">উত্তোলন (Withdraw)</h3>
-
-          <div class="wd-fee-box">
-            <strong>উত্তোলন চার্জ 5%</strong>
-            সর্বনিম্ন উত্তোলন <strong>৳110</strong> (এর নিচে উত্তোলন করা যাবে না)।<br>
-            আনুমানিক চার্জ: <strong id="wdFeePreview">৳0</strong> | পাবেন: <strong id="wdNetPreview">৳0</strong>
+        <div class="wd-sheet">
+          <div class="wd-head">
+            <h3 class="wd-title">উত্তোলন (Withdraw)</h3>
+            <button type="button" class="wd-close" onclick="switchPage('me')" aria-label="Close">×</button>
+          </div>
+          <div class="wd-meta">
+            ব্যালেন্স: <strong id="wdBalanceMeta">৳ 0</strong> • সর্বনিম্ন: <strong>৳ 110</strong> • চার্জ: <strong>5%</strong>
           </div>
 
-          <label>মেথড নির্বাচন করুন</label>
-          <select id="wdMethod"><option value="Nagad">নগদ (Nagad)</option><option value="bKash">বিকাশ (bKash)</option></select>
-          <label>নগদ/বিকাশ নম্বর</label><input type="text" id="wdNumber" placeholder="01XXXXXXXXX" />
-          <label>উত্তোলনের পরিমাণ (সর্বনিম্ন ৳110)</label>
-          <input type="number" id="wdAmount" min="110" placeholder="যেমন: 500" oninput="updateWithdrawFeePreview()" />
-          <button class="btn" onclick="submitWithdraw()">উত্তোলন রিকোয়েস্ট পাঠান</button>
+          <div class="wd-methods">
+            <div class="wd-method-card active" id="wdCard-Nagad" onclick="selectWithdrawMethod('Nagad')">
+              <div>
+                <div class="wd-method-name">Nagad</div>
+                <div class="wd-method-num">01773170184</div>
+              </div>
+              <span class="wd-status-pill">চালু</span>
+            </div>
+            <div class="wd-method-card" id="wdCard-bKash" onclick="selectWithdrawMethod('bKash')">
+              <div>
+                <div class="wd-method-name">bKash</div>
+                <div class="wd-method-num">01890773299</div>
+              </div>
+              <span class="wd-status-pill">চালু</span>
+            </div>
+          </div>
+
+          <label class="wd-field-label" for="wdAmount">পরিমাণ (৳)</label>
+          <input type="number" id="wdAmount" class="wd-input" min="110" placeholder="যেমন: 500" oninput="updateWithdrawFeePreview()" />
+
+          <label class="wd-field-label" id="wdNumberLabel" for="wdNumber">Nagad ওয়ালেট নম্বর</label>
+          <input type="text" id="wdNumber" class="wd-input" placeholder="01XXXXXXXXX" />
+
+          <div class="wd-summary-box">
+            <div class="wd-summary-row">
+              <span>উত্তোলন চার্জ (5%)</span>
+              <span class="wd-fee-val" id="wdFeePreview">৳ 0</span>
+            </div>
+            <div class="wd-summary-row">
+              <span>হাতে পাবেন</span>
+              <span class="wd-net-val" id="wdNetPreview">৳ 0</span>
+            </div>
+          </div>
+
+          <button type="button" class="wd-submit-btn" onclick="submitWithdraw()">উত্তোলন করুন</button>
         </div>
       </section>
     </main>
@@ -763,6 +936,7 @@
 
     const DEPOSIT_NUMBERS = { bKash: "01890773299", Nagad: "01773170184" };
     let selectedDepMethod = "bKash";
+    let selectedWithdrawMethod = "Nagad";
 
     const CATEGORY_IMAGES = {
       "Bestselling Series": "assets/prod-bestselling.jpg",
@@ -943,6 +1117,7 @@
       document.getElementById('mainApp').style.display = 'block';
       document.body.classList.remove('no-bg', 'auth-mode');
       syncDepositUI();
+      selectWithdrawMethod(selectedWithdrawMethod);
       updateWithdrawFeePreview();
       await processAutoClaims(true);
       startMyProductTimer();
@@ -967,7 +1142,10 @@
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
       if (page === 'deposit' || page === 'withdraw') document.body.classList.add('no-bg');
       else document.body.classList.remove('no-bg');
-      if (page === 'withdraw') updateWithdrawFeePreview();
+      if (page === 'withdraw') {
+        selectWithdrawMethod(selectedWithdrawMethod);
+        updateWithdrawFeePreview();
+      }
       if (page === 'myproducts' && currentUser) await processAutoClaims(true);
       renderAll();
       if (page === 'home' && currentUser) openNoticeModal();
@@ -1323,11 +1501,13 @@
 
     function renderMe() {
       if (!currentUser) return;
+      const bal = Number(currentUser.balance || 0);
       document.getElementById('mePhone').textContent = currentUser.phone;
       document.getElementById('meUid').textContent = currentUser.uid;
       document.getElementById('meCode').textContent = currentUser.refCode;
       document.getElementById('wRecharge').textContent = '৳' + (currentUser.rechargeWallet || 0);
-      document.getElementById('wBalance').textContent = '৳' + (currentUser.balance || 0);
+      document.getElementById('wBalance').textContent = '৳' + bal;
+      document.getElementById('wdBalanceMeta').textContent = '৳ ' + bal;
       document.getElementById('wTotal').textContent = '৳' + (currentUser.totalEarnings || 0);
       document.getElementById('wTeam').textContent = '৳' + (currentUser.teamIncome || 0);
       document.getElementById('wToday').textContent = '৳' + (currentUser.today || 0);
@@ -1363,18 +1543,25 @@
       switchPage('me');
     }
 
+    function selectWithdrawMethod(method) {
+      selectedWithdrawMethod = method;
+      document.getElementById('wdCard-Nagad').classList.toggle('active', method === 'Nagad');
+      document.getElementById('wdCard-bKash').classList.toggle('active', method === 'bKash');
+      document.getElementById('wdNumberLabel').textContent = `${method} ওয়ালেট নম্বর`;
+    }
+
     function updateWithdrawFeePreview() {
       const amt = Number(document.getElementById('wdAmount').value) || 0;
       const fee = Number((amt * WITHDRAW_FEE_RATE).toFixed(2));
       const net = Math.max(0, Number((amt - fee).toFixed(2)));
-      document.getElementById('wdFeePreview').textContent = `৳${fee}`;
-      document.getElementById('wdNetPreview').textContent = `৳${net}`;
+      document.getElementById('wdFeePreview').textContent = `৳ ${fee}`;
+      document.getElementById('wdNetPreview').textContent = `৳ ${net}`;
     }
 
     async function submitWithdraw() {
       const amount = Number(document.getElementById('wdAmount').value);
       const number = document.getElementById('wdNumber').value.trim();
-      const method = document.getElementById('wdMethod').value;
+      const method = selectedWithdrawMethod;
       if (!amount || !number) return showToast('সব তথ্য সঠিকভাবে দিন');
       if (amount < MIN_WITHDRAW) return showToast(`সর্বনিম্ন উত্তোলন ৳${MIN_WITHDRAW}! এর নিচে উত্তোলন করা যাবে না।`);
 
