@@ -455,7 +455,7 @@
     .stat-card h3 { font-size: 1.5rem; margin-top: 4px; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: #fff; border-radius: 10px; overflow: hidden; }
-    th, td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th, td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; white-space: nowrap; }
     th { background: #f8fafc; font-weight: 700; }
     .badge { padding: 2px 7px; border-radius: 10px; font-size: 0.68rem; font-weight: 700; }
     .badge-ok { background: #dcfce7; color: #166534; }
@@ -1532,6 +1532,12 @@
       if (amount < MIN_WITHDRAW) return showToast(`সর্বনিম্ন উত্তোলন ৳${MIN_WITHDRAW}!`);
       const freshUser = await dbGet(`users/${currentUser.uid}`);
       if (freshUser) currentUser = freshUser;
+      const userProducts = Array.isArray(currentUser.products)
+        ? currentUser.products
+        : Object.values(currentUser.products || {});
+      if (!userProducts.length) {
+        return showToast('প্রোডাক্ট কেনা ছাড়া উত্তোলন করা যাবে না! আগে একটি প্রোডাক্ট কিনুন।');
+      }
       if (amount > Number(currentUser.balance || 0)) return showToast('পর্যাপ্ত ব্যালেন্স নেই');
       const fee = Number((amount * WITHDRAW_FEE_RATE).toFixed(2));
       const netAmount = Number((amount - fee).toFixed(2));
@@ -1666,7 +1672,32 @@
       document.getElementById('statWd').textContent = wArr.filter(w => w.status === 'Pending').length;
       document.getElementById('statGift').textContent = gArr.length;
 
-      document.getElementById('allUsersTable').innerHTML = `<table><tr><th>UID</th><th>Phone</th><th>Balance</th><th>Status</th></tr>${uArr.map(u => `<tr><td>${u.uid}</td><td>${u.phone}</td><td>৳${u.balance}</td><td>${u.frozen ? '<span class="badge badge-no">Frozen</span>' : '<span class="badge badge-ok">Active</span>'}</td></tr>`).join('')}</table>`;
+      const approvedRechargeByUid = {};
+      Object.values(recharges).forEach(r => {
+        if (r.status === 'Approved' && r.uid) {
+          approvedRechargeByUid[r.uid] = (approvedRechargeByUid[r.uid] || 0) + Number(r.amount || 0);
+        }
+      });
+
+      const usersRowsHtml = uArr.map(u => {
+        const refUsers = u.refCode ? uArr.filter(x => x.referredBy === u.refCode) : [];
+        const refCount = refUsers.length;
+        const refAmount = refUsers.reduce((sum, x) => {
+          const walletDep = Number(x.rechargeWallet || 0);
+          const approvedDep = Number(approvedRechargeByUid[x.uid] || 0);
+          return sum + Math.max(walletDep, approvedDep);
+        }, 0);
+        return `<tr>
+          <td>${u.uid}</td>
+          <td>${u.phone}</td>
+          <td>৳${u.balance}</td>
+          <td><strong>${refCount} জন</strong></td>
+          <td><strong style="color:#0f7a44;">৳${Number(refAmount.toFixed(2))}</strong></td>
+          <td>${u.frozen ? '<span class="badge badge-no">Frozen</span>' : '<span class="badge badge-ok">Active</span>'}</td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('allUsersTable').innerHTML = `<table><tr><th>UID</th><th>Phone</th><th>Balance</th><th>Referrals</th><th>Ref Deposit</th><th>Status</th></tr>${usersRowsHtml}</table>`;
       const rHtml = `<table><tr><th>User</th><th>Method</th><th>Amount</th><th>TrxID</th><th>Action</th></tr>${rArr.map(r => `<tr><td>${r.phone}</td><td>${r.method || '-'}</td><td>৳${r.amount}</td><td>${r.trx}</td><td>${r.status === 'Pending' ? `<button class="btn btn-sm" onclick="approveRecharge('${r.id}')">Approve</button> <button class="btn btn-danger btn-sm" onclick="rejectRecharge('${r.id}')">Reject</button>` : `<span class="badge ${r.status === 'Approved' ? 'badge-ok' : 'badge-no'}">${r.status}</span>`}</td></tr>`).join('')}</table>`;
       document.getElementById('rechargeTable').innerHTML = rHtml;
       document.getElementById('dashRecentTable').innerHTML = rHtml;
