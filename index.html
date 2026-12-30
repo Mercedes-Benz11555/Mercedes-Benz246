@@ -1638,21 +1638,44 @@
     async function submitGiftCode() {
       const code = (document.getElementById('giftCodeInput').value || '').trim().toUpperCase();
       if (!code) return showToast('গিফট কোড লিখুন!');
+      if (!currentUser?.uid) return showToast('আগে লগইন করুন!');
+
       const allGifts = (await dbGet('giftCodes')) || {};
       const g = allGifts[code];
       if (!g) return showToast('ভুল গিফট কোড!');
-      if ((g.used || 0) >= g.limit) return showToast('এই কোডের লিমিট শেষ!');
+
+      const limit = Number(g.limit || 0);
+      const used = Number(g.used || 0);
+      if (limit > 0 && used >= limit) return showToast('এই কোডের লিমিট শেষ!');
+
+      const alreadyClaimed = await dbGet(`giftClaims/${code}/${currentUser.uid}`);
+      if (alreadyClaimed) return showToast('আপনি ইতিমধ্যে এই গিফট কোড ব্যবহার করেছেন!');
+
       const freshUser = await dbGet(`users/${currentUser.uid}`);
       if (freshUser) currentUser = freshUser;
-      const nextUsed = (g.used || 0) + 1;
-      const nextBal = Number((Number(currentUser.balance || 0) + Number(g.amount)).toFixed(2));
-      const nextTotal = Number((Number(currentUser.totalEarnings || 0) + Number(g.amount)).toFixed(2));
-      const giftRes = await dbUpdate(`giftCodes/${g.code}`, { used: nextUsed });
-      if (!giftRes.ok) return showToast('Database Rules ব্লক করেছে (giftCodes)');
+
+      const claimRes = await dbSet(`giftClaims/${code}/${currentUser.uid}`, true);
+      if (!claimRes.ok) return showToast('আপনি ইতিমধ্যে এই কোড ব্যবহার করেছেন বা Rules ব্লক করেছে!');
+
+      const nextUsed = used + 1;
+      const giftRes = await dbUpdate(`giftCodes/${code}`, { used: nextUsed });
+      if (!giftRes.ok) {
+        await dbDelete(`giftClaims/${code}/${currentUser.uid}`);
+        return showToast('Database Rules ব্লক করেছে (giftCodes)');
+      }
+
+      const amount = Number(g.amount || 0);
+      const nextBal = Number((Number(currentUser.balance || 0) + amount).toFixed(2));
+      const nextTotal = Number((Number(currentUser.totalEarnings || 0) + amount).toFixed(2));
+
       await dbUpdate(`users/${currentUser.uid}`, { balance: nextBal, totalEarnings: nextTotal });
-      currentUser.balance = nextBal; currentUser.totalEarnings = nextTotal;
+      await writeAuditLog(currentUser.uid, 'GIFT_CLAIM', `${code} +${amount}`);
+
+      currentUser.balance = nextBal;
+      currentUser.totalEarnings = nextTotal;
+
       closeGiftModal();
-      showToast('অভিনন্দন! ৳' + g.amount + ' বোনাস পেয়েছেন।');
+      showToast('অভিনন্দন! ৳' + amount + ' বোনাস পেয়েছেন।');
       renderAll();
     }
 
