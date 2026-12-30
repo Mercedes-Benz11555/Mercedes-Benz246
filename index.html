@@ -555,6 +555,13 @@
           <label class="auth-label">ফোন নম্বর (বাংলাদেশ)</label>
           <div class="auth-input-wrap"><input class="auth-input" type="text" id="suPhone" placeholder="+880 17XXXXXXXX" style="margin:0;" /></div>
 
+          <label class="auth-label">OTP কোড</label>
+          <div class="auth-input-wrap" style="gap:8px;">
+            <input class="auth-input" type="text" id="suOtp" placeholder="৬ সংখ্যার OTP" maxlength="6" style="margin:0; flex:1;" />
+            <button type="button" class="btn btn-sm" id="sendOtpBtn" onclick="sendAutoOtp()" style="width:auto; white-space:nowrap; padding:11px 14px; border-radius:12px;">Send</button>
+          </div>
+          <div id="otpStatusText" style="font-size:0.78rem; color:#15803d; font-weight:700; margin:-6px 0 10px;"></div>
+
           <label class="auth-label">পাসওয়ার্ড</label>
           <div class="auth-input-wrap">
             <input class="auth-input" type="password" id="suPass" placeholder="আপনার পাসওয়ার্ড" style="margin:0;" />
@@ -990,6 +997,12 @@
     let selectedWithdrawMethod = "Nagad";
     let whFilter = "All";
 
+    /* UNIQUE AUTO-FILL SIGNUP OTP STATE */
+    let generatedSignupOtp = "";
+    let generatedOtpPhone = "";
+    let generatedOtpExpiresAt = 0;
+    const usedSignupOtps = new Set();
+
     const CATEGORY_IMAGES = {
       "Bestselling Series": "assets/prod-bestselling.jpg",
       "Special Collection": "assets/prod-special.jpg",
@@ -1058,6 +1071,39 @@
       showToast('কপি হয়েছে: ' + text);
     }
 
+    function generateUniqueSixDigitOtp(phone) {
+      const buf = new Uint32Array(1);
+      let otp = "";
+      let attempts = 0;
+
+      do {
+        crypto.getRandomValues(buf);
+        const timeSalt = Number(String(Date.now() + Math.floor(performance.now() * 1000)).slice(-6));
+        const phoneSalt = phone.split("").reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) % 1000000, 0);
+        const mixed = ((buf[0] % 900000) + 100000 + timeSalt + phoneSalt) % 900000 + 100000;
+        otp = String(mixed).padStart(6, "0").slice(0, 6);
+        attempts += 1;
+      } while ((otp === generatedSignupOtp || usedSignupOtps.has(otp)) && attempts < 20);
+
+      return otp;
+    }
+
+    function sendAutoOtp() {
+      const phone = (document.getElementById('suPhone').value || '').trim();
+      if (!phone || phone.length < 10) {
+        return showToast('আগে সঠিক ফোন নম্বর দিন!');
+      }
+
+      const otp = generateUniqueSixDigitOtp(phone);
+      generatedSignupOtp = otp;
+      generatedOtpPhone = phone;
+      generatedOtpExpiresAt = Date.now() + 3 * 60 * 1000;
+
+      document.getElementById('suOtp').value = otp;
+      document.getElementById('otpStatusText').textContent = `✓ নতুন OTP বসে গেছে: ${otp}`;
+      showToast('ভিন্ন ৬ সংখ্যার OTP বসে গেছে!');
+    }
+
     const urlRef = new URLSearchParams(location.search).get('ref');
     if (urlRef) document.getElementById('suRef').value = urlRef;
 
@@ -1121,10 +1167,18 @@
     async function handleSignup() {
       const name = document.getElementById('suName').value.trim();
       const phone = document.getElementById('suPhone').value.trim();
+      const otpInput = (document.getElementById('suOtp').value || '').trim();
       const pass = document.getElementById('suPass').value;
       const pass2 = document.getElementById('suPass2').value;
       const referredBy = document.getElementById('suRef').value.trim();
+
       if (!name || !phone || !pass) return showToast('সব তথ্য পূরণ করুন');
+      if (!generatedSignupOtp || otpInput !== generatedSignupOtp || phone !== generatedOtpPhone) {
+        return showToast('আগে Send বাটনে চাপ দিয়ে সঠিক OTP নিন!');
+      }
+      if (Date.now() > generatedOtpExpiresAt) {
+        return showToast('OTP-এর মেয়াদ শেষ! আবার Send চাপুন।');
+      }
       if (pass !== pass2) return showToast('পাসওয়ার্ড মেলেনি!');
 
       const existing = await dbGet('users');
@@ -1144,6 +1198,14 @@
 
       const res = await dbSet(`users/${uid}`, newUser);
       if (!res.ok) return showToast('Database Rules ব্লক করেছে (Backend/Auth প্রয়োজন)');
+
+      usedSignupOtps.add(generatedSignupOtp);
+      generatedSignupOtp = "";
+      generatedOtpPhone = "";
+      generatedOtpExpiresAt = 0;
+      document.getElementById('suOtp').value = "";
+      document.getElementById('otpStatusText').textContent = "";
+
       await writeAuditLog(uid, 'SIGNUP', `Bonus 100 for ${phone}`);
       currentUser = newUser;
       localStorage.setItem(SESSION_KEY, uid);
@@ -1823,7 +1885,7 @@
     function renderAll() { renderProducts(); renderMyProducts(); renderTeams(); renderNews(); renderMe(); }
 
     Object.assign(window, {
-      togglePass, switchAuth, copyText, openNoticeModal, closeNoticeModal, handleSignup, handleLogin, logout,
+      togglePass, switchAuth, copyText, sendAutoOtp, openNoticeModal, closeNoticeModal, handleSignup, handleLogin, logout,
       switchPage, toggleSalaryTab, filterProd, joinProduct, setMyProdTab, copyRef, selectDepMethod, setDepAmount,
       syncDepositUI, submitDeposit, selectWithdrawMethod, updateWithdrawFeePreview, submitWithdraw,
       setWithdrawHistoryFilter, openWithdrawHistory, closeWithdrawHistoryModal, openGiftModal, closeGiftModal,
