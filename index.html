@@ -279,6 +279,52 @@
       justify-content: center; align-items: center; padding: 14px; overflow-y: auto;
     }
 
+    /* GREEN GIFT CODE MODAL */
+    #giftModal {
+      display: none; position: fixed; inset: 0; z-index: 530;
+      background: rgba(2, 24, 13, 0.72); backdrop-filter: blur(5px);
+      justify-content: center; align-items: center; padding: 16px;
+    }
+    .gc-card {
+      width: 100%; max-width: 410px;
+      background: linear-gradient(165deg, #0b5d34 0%, #0f7a44 58%, #073f23 100%);
+      color: #f0fdf4; border-radius: 24px; padding: 20px 18px;
+      border: 1.5px solid rgba(187, 247, 208, 0.42);
+      box-shadow: 0 22px 52px rgba(6, 61, 33, 0.58);
+    }
+    .gc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .gc-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .gc-icon {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(187, 247, 208, 0.35);
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; color: #bbf7d0;
+    }
+    .gc-sub { font-size: 0.74rem; color: #bbf7d0; font-weight: 600; }
+    .gc-title { font-size: 1.2rem; font-weight: 800; color: #ffffff; }
+    .gc-close {
+      width: 36px; height: 36px; border-radius: 12px;
+      border: 1px solid rgba(187, 247, 208, 0.35); background: rgba(255, 255, 255, 0.12);
+      color: #ffffff; font-size: 1.2rem; cursor: pointer;
+    }
+    .gc-label { display: block; font-size: 0.86rem; font-weight: 700; color: #ecfdf5; margin-bottom: 7px; }
+    .gc-input {
+      width: 100%; padding: 14px; border-radius: 14px; text-transform: uppercase;
+      border: 1.5px solid rgba(187, 247, 208, 0.45); background: rgba(5, 36, 20, 0.82);
+      color: #ffffff; font-size: 1rem; font-weight: 700; letter-spacing: 1px;
+      margin-bottom: 14px; outline: none;
+    }
+    .gc-input::placeholder { color: #a7f3d0; letter-spacing: normal; font-weight: 500; text-transform: none; }
+    .gc-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+    .gc-cancel {
+      padding: 13px; border-radius: 14px;
+      border: 1px solid rgba(187, 247, 208, 0.35); background: rgba(255, 255, 255, 0.12);
+      color: #ecfdf5; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    }
+    .gc-submit {
+      padding: 13px; border: none; border-radius: 14px;
+      background: #ffffff; color: #09522d; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    }
+
     /* DEPOSIT */
     .dep-wrapper { max-width: 440px; margin: 0 auto; }
     .dep-card { background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 6px 20px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; }
@@ -427,6 +473,28 @@
     <div id="whModalHost" style="width:100%;"></div>
   </div>
 
+  <!-- GREEN GIFT CODE MODAL -->
+  <div id="giftModal" onclick="if(event.target===this)closeGiftModal()">
+    <div class="gc-card">
+      <div class="gc-head">
+        <div class="gc-title-wrap">
+          <div class="gc-icon"><i class="fa-solid fa-gift"></i></div>
+          <div>
+            <div class="gc-sub">Redeem bonus</div>
+            <div class="gc-title">গিফট কোড</div>
+          </div>
+        </div>
+        <button type="button" class="gc-close" onclick="closeGiftModal()" aria-label="Close">×</button>
+      </div>
+      <label class="gc-label" for="giftCodeInput">আপনার গিফট কোড লিখুন</label>
+      <input type="text" id="giftCodeInput" class="gc-input" placeholder="যেমন: MB500" onkeydown="if(event.key==='Enter')submitGiftCode()" />
+      <div class="gc-actions">
+        <button type="button" class="gc-cancel" onclick="closeGiftModal()">Cancel</button>
+        <button type="button" class="gc-submit" onclick="submitGiftCode()">Claim bonus</button>
+      </div>
+    </div>
+  </div>
+
   <!-- WELCOME NOTICE MODAL -->
   <div id="noticeModal">
     <div class="notice-card">
@@ -510,8 +578,8 @@
       <div id="loginBox" style="display:none;">
         <div class="auth-form" style="padding-top:6px;">
           <h3 style="color:var(--primary-dark); margin-bottom:12px; text-align:center;">লগইন করুন</h3>
-          <label class="auth-label">ফোন নম্বর (ইউজার) অথবা অ্যাডমিন ইমেইল</label>
-          <div class="auth-input-wrap"><input class="auth-input" type="text" id="liUser" placeholder="017XXXXXXXX বা admin@domain.com" style="margin:0;" /></div>
+          <label class="auth-label">নম্বর বা email দিন</label>
+          <div class="auth-input-wrap"><input class="auth-input" type="text" id="liUser" placeholder="নম্বর বা email দিন" style="margin:0;" /></div>
 
           <label class="auth-label">পাসওয়ার্ড</label>
           <div class="auth-input-wrap">
@@ -1102,7 +1170,7 @@
           renderAdmin();
           showToast('অ্যাডমিন প্যানেলে স্বাগতম!');
         } catch (err) {
-          showToast('অ্যাডমিন লগইন ব্যর্থ: ' + (err.message || 'ভুল তথ্য'));
+          showToast('লগইন ব্যর্থ: ' + (err.message || 'ভুল তথ্য'));
         }
         return;
       }
@@ -1135,6 +1203,7 @@
       localStorage.removeItem(SESSION_KEY);
       closeNoticeModal();
       closeWithdrawHistoryModal();
+      closeGiftModal();
       if (countdownInterval) clearInterval(countdownInterval);
       if (auth && adminUser) {
         try { await signOut(auth); } catch (e) {}
@@ -1551,11 +1620,20 @@
     }
     function closeWithdrawHistoryModal() { document.getElementById('withdrawHistoryModal').style.display = 'none'; }
 
-    async function openGiftModal() {
-      const code = prompt('আপনার গিফট কোড লিখুন:');
-      if (!code) return;
+    function openGiftModal() {
+      const input = document.getElementById('giftCodeInput');
+      if (input) input.value = '';
+      document.getElementById('giftModal').style.display = 'flex';
+      setTimeout(() => input?.focus(), 60);
+    }
+    function closeGiftModal() {
+      document.getElementById('giftModal').style.display = 'none';
+    }
+    async function submitGiftCode() {
+      const code = (document.getElementById('giftCodeInput').value || '').trim().toUpperCase();
+      if (!code) return showToast('গিফট কোড লিখুন!');
       const allGifts = (await dbGet('giftCodes')) || {};
-      const g = allGifts[code.trim().toUpperCase()];
+      const g = allGifts[code];
       if (!g) return showToast('ভুল গিফট কোড!');
       if ((g.used || 0) >= g.limit) return showToast('এই কোডের লিমিট শেষ!');
       const freshUser = await dbGet(`users/${currentUser.uid}`);
@@ -1563,9 +1641,11 @@
       const nextUsed = (g.used || 0) + 1;
       const nextBal = Number((Number(currentUser.balance || 0) + Number(g.amount)).toFixed(2));
       const nextTotal = Number((Number(currentUser.totalEarnings || 0) + Number(g.amount)).toFixed(2));
-      await dbUpdate(`giftCodes/${g.code}`, { used: nextUsed });
+      const giftRes = await dbUpdate(`giftCodes/${g.code}`, { used: nextUsed });
+      if (!giftRes.ok) return showToast('Database Rules ব্লক করেছে (giftCodes)');
       await dbUpdate(`users/${currentUser.uid}`, { balance: nextBal, totalEarnings: nextTotal });
       currentUser.balance = nextBal; currentUser.totalEarnings = nextTotal;
+      closeGiftModal();
       showToast('অভিনন্দন! ৳' + g.amount + ' বোনাস পেয়েছেন।');
       renderAll();
     }
@@ -1692,10 +1772,10 @@
       togglePass, switchAuth, copyText, openNoticeModal, closeNoticeModal, handleSignup, handleLogin, logout,
       switchPage, toggleSalaryTab, filterProd, joinProduct, setMyProdTab, copyRef, selectDepMethod, setDepAmount,
       syncDepositUI, submitDeposit, selectWithdrawMethod, updateWithdrawFeePreview, submitWithdraw,
-      setWithdrawHistoryFilter, openWithdrawHistory, closeWithdrawHistoryModal, openGiftModal, showAdminTab,
-      savePopupNotice, previewPopupNotice, approveRecharge, rejectRecharge, approveWithdraw, rejectWithdraw,
-      findUserToEdit, saveEditedUser, resetProductForm, saveProduct, editProduct, deleteProduct,
-      saveAnnouncement, editNews, createGiftCode
+      setWithdrawHistoryFilter, openWithdrawHistory, closeWithdrawHistoryModal, openGiftModal, closeGiftModal,
+      submitGiftCode, showAdminTab, savePopupNotice, previewPopupNotice, approveRecharge, rejectRecharge,
+      approveWithdraw, rejectWithdraw, findUserToEdit, saveEditedUser, resetProductForm, saveProduct,
+      editProduct, deleteProduct, saveAnnouncement, editNews, createGiftCode
     });
   </script>
 </body>
