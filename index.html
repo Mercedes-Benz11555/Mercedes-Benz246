@@ -446,6 +446,11 @@
       background: #ffffff; color: #09522d; font-weight: 800; font-size: 0.95rem;
       padding: 13px; border-radius: 14px; margin-bottom: 10px;
     }
+    .notice-btn-tg-group {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: #0ea5e9; color: #ffffff; border: 1px solid #bae6fd;
+      font-weight: 800; font-size: 0.95rem; padding: 13px; border-radius: 14px; margin-bottom: 10px;
+    }
     .notice-btn-wa {
       display: block; width: 100%; text-align: center; text-decoration: none;
       background: #063d21; color: #ffffff; border: 1px solid #86efac;
@@ -533,6 +538,9 @@
       <div class="notice-body" id="noticeBody"></div>
       <a id="noticeTgLink" class="notice-btn-tg" href="https://t.me/+XUwiuE7Tw-0zMGI1" target="_blank" rel="noopener noreferrer">
         <i class="fa-brands fa-telegram"></i> Telegram Channel
+      </a>
+      <a id="noticeTgGroupLink" class="notice-btn-tg-group" href="https://t.me/+YOUR_TELEGRAM_GROUP_INVITE" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-telegram"></i> Telegram Group
       </a>
       <a id="noticeWaLink" class="notice-btn-wa" href="https://chat.whatsapp.com/KpJHPyN1t1uAgnH1nOlktP?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
         <i class="fa-brands fa-whatsapp"></i> WhatsApp Group
@@ -960,6 +968,7 @@
             <label>ঘোষণার শিরোনাম</label><input type="text" id="popupTitleInput" placeholder="ঘোষণা" />
             <label>ঘোষণার বিস্তারিত লেখা</label><textarea id="popupBodyInput" rows="6" placeholder="ইউজার লগইন করলে যে ঘোষণা দেখবে..."></textarea>
             <label>Telegram Channel Link</label><input type="text" id="popupTgInput" placeholder="https://t.me/..." />
+            <label>Telegram Group Link</label><input type="text" id="popupTgGroupInput" placeholder="https://t.me/..." />
             <label>WhatsApp Group Link</label><input type="text" id="popupWaInput" placeholder="https://chat.whatsapp.com/..." />
             <div style="display:flex; gap:8px;">
               <button class="btn" onclick="savePopupNotice()">ঘোষণা সেভ করুন</button>
@@ -1028,6 +1037,7 @@
       title: "ঘোষণা",
       body: "🎉 Mercedes-Benz-এ আপনাকে স্বাগতম!\n🎁 সাইন-আপ বোনাস: ৳100!\n⏱️ প্রোডাক্ট কিনলেই ২৪ ঘণ্টা পর অটো আয় জমা হবে।\n💰 সর্বনিম্ন উত্তোলন: ৳110\n📉 উত্তোলন চার্জ: 5%",
       telegramUrl: "https://t.me/+XUwiuE7Tw-0zMGI1",
+      telegramGroupUrl: "https://t.me/+YOUR_TELEGRAM_GROUP_INVITE",
       whatsappUrl: "https://chat.whatsapp.com/KpJHPyN1t1uAgnH1nOlktP?s=cl&p=a&iam=2"
     };
 
@@ -1210,6 +1220,7 @@
       document.getElementById('noticeTitle').textContent = popupNotice.title || 'ঘোষণা';
       document.getElementById('noticeBody').textContent = popupNotice.body || '';
       document.getElementById('noticeTgLink').href = popupNotice.telegramUrl || DEFAULT_POPUP_NOTICE.telegramUrl;
+      document.getElementById('noticeTgGroupLink').href = popupNotice.telegramGroupUrl || DEFAULT_POPUP_NOTICE.telegramGroupUrl;
       document.getElementById('noticeWaLink').href = popupNotice.whatsappUrl || DEFAULT_POPUP_NOTICE.whatsappUrl;
     }
     function openNoticeModal() { applyNoticeToModal(); document.getElementById('noticeModal').style.display = 'flex'; }
@@ -1872,16 +1883,30 @@
       document.getElementById('popupTitleInput').value = popupNotice.title || '';
       document.getElementById('popupBodyInput').value = popupNotice.body || '';
       document.getElementById('popupTgInput').value = popupNotice.telegramUrl || '';
+      document.getElementById('popupTgGroupInput').value = popupNotice.telegramGroupUrl || '';
       document.getElementById('popupWaInput').value = popupNotice.whatsappUrl || '';
       document.getElementById('adminGiftList').innerHTML = gArr.map(g => `<div style="background:#fff; padding:10px; border-radius:10px; margin-bottom:8px; display:flex; justify-content:space-between;"><span><strong>${g.code}</strong> — ৳${g.amount}</span><span>Used: ${g.used || 0}/${g.limit}</span></div>`).join('');
     }
 
     async function savePopupNotice() {
-      const updated = { title: document.getElementById('popupTitleInput').value.trim() || 'ঘোষণা', body: document.getElementById('popupBodyInput').value.trim(), telegramUrl: document.getElementById('popupTgInput').value.trim() || DEFAULT_POPUP_NOTICE.telegramUrl, whatsappUrl: document.getElementById('popupWaInput').value.trim() || DEFAULT_POPUP_NOTICE.whatsappUrl, updatedAt: Date.now() };
+      const updated = {
+        title: document.getElementById('popupTitleInput').value.trim() || 'ঘোষণা',
+        body: document.getElementById('popupBodyInput').value.trim(),
+        telegramUrl: document.getElementById('popupTgInput').value.trim() || DEFAULT_POPUP_NOTICE.telegramUrl,
+        telegramGroupUrl: document.getElementById('popupTgGroupInput').value.trim() || DEFAULT_POPUP_NOTICE.telegramGroupUrl,
+        whatsappUrl: document.getElementById('popupWaInput').value.trim() || DEFAULT_POPUP_NOTICE.whatsappUrl,
+        updatedAt: Date.now()
+      };
       await dbSet('popupNotice', updated); popupNotice = updated; showToast('ঘোষণা পপ-আপ সেভ হয়েছে!');
     }
     function previewPopupNotice() {
-      popupNotice = { title: document.getElementById('popupTitleInput').value.trim() || 'ঘোষণা', body: document.getElementById('popupBodyInput').value.trim(), telegramUrl: document.getElementById('popupTgInput').value.trim() || DEFAULT_POPUP_NOTICE.telegramUrl, whatsappUrl: document.getElementById('popupWaInput').value.trim() || DEFAULT_POPUP_NOTICE.whatsappUrl };
+      popupNotice = {
+        title: document.getElementById('popupTitleInput').value.trim() || 'ঘোষণা',
+        body: document.getElementById('popupBodyInput').value.trim(),
+        telegramUrl: document.getElementById('popupTgInput').value.trim() || DEFAULT_POPUP_NOTICE.telegramUrl,
+        telegramGroupUrl: document.getElementById('popupTgGroupInput').value.trim() || DEFAULT_POPUP_NOTICE.telegramGroupUrl,
+        whatsappUrl: document.getElementById('popupWaInput').value.trim() || DEFAULT_POPUP_NOTICE.whatsappUrl
+      };
       openNoticeModal();
     }
 
